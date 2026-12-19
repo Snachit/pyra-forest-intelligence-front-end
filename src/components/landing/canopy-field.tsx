@@ -11,8 +11,8 @@
  *   front, then cool back to green.
  * - The last 12 hits are kept in a ring buffer, so trails linger and overlap.
  *
- * Pointer events are read from `target` (the canopy band), so the name drawn
- * on top of the canvas does not block them.
+ * Pointer events are read from `target` (the whole footer), so the links and name drawn
+ * on top of the canvas do not block them.
  */
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
@@ -190,8 +190,9 @@ export default function CanopyField({ target, active, motion }: CanopyFieldProps
       className="canopy-canvas"
       dpr={[1, 1.75]}
       frameloop={active ? (motion ? "always" : "demand") : "never"}
-      camera={{ position: [0, 1.9, 4.4], fov: 42, near: 0.1, far: 40 }}
-      onCreated={({ camera }) => camera.lookAt(0, 0, -3.4)}
+      // High and tilted down, so the field fills the whole footer from near edge to far edge.
+      camera={{ position: [0, 3.4, 4.6], fov: 42, near: 0.1, far: 40 }}
+      onCreated={({ camera }) => camera.lookAt(0, 0, -0.4)}
       gl={{ antialias: false, alpha: true, powerPreference: "low-power" }}
       aria-hidden="true"
     >

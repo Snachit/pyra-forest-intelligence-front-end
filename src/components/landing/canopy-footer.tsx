@@ -1,12 +1,13 @@
 "use client";
 
 /**
- * The landing footer:
+ * The landing footer, all of it laid over the living canopy:
  *   1. open columns (brand, links, status), no card;
- *   2. the living canopy band, with the PYRA name drawn solid in front of it;
+ *   2. the PYRA name, drawn solid in front of the field;
  *   3. a thin bottom bar.
- * The WebGL scene is code-split and client-only. It listens to the band only,
- * renders only while the band is on screen, and stays still for prefers-reduced-motion.
+ * The WebGL scene is code-split and client-only. It listens to the whole
+ * footer, renders only while the footer is on screen, and stays still for
+ * prefers-reduced-motion.
  */
 import dynamic from "next/dynamic";
 import { useEffect, useState, type ReactNode } from "react";
@@ -15,14 +16,14 @@ import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 const CanopyField = dynamic(() => import("./canopy-field"), { ssr: false, loading: () => null });
 
 export function CanopyFooter({ children, bottom }: { children: ReactNode; bottom: ReactNode }) {
-  const [band, setBand] = useState<HTMLElement | null>(null);
+  const [footer, setFooter] = useState<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
-  // Mount the scene the first time the band comes near, then keep it (paused off-screen).
+  // Mount the scene the first time the footer comes near, then keep it (paused off-screen).
   const [seen, setSeen] = useState(false);
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
-    if (!band) return;
+    if (!footer) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         setInView(entry.isIntersecting);
@@ -30,17 +31,17 @@ export function CanopyFooter({ children, bottom }: { children: ReactNode; bottom
       },
       { rootMargin: "200px 0px" },
     );
-    observer.observe(band);
+    observer.observe(footer);
     return () => observer.disconnect();
-  }, [band]);
+  }, [footer]);
 
   return (
-    <footer className="canopy-footer">
+    <footer className="canopy-footer" ref={setFooter}>
+      <div className="canopy-stage" aria-hidden="true">
+        {seen && <CanopyField target={footer} active={inView} motion={!reduced} />}
+      </div>
       <div className="footer-main">{children}</div>
-      <div className="canopy-band" ref={setBand}>
-        <div className="canopy-stage" aria-hidden="true">
-          {seen && <CanopyField target={band} active={inView} motion={!reduced} />}
-        </div>
+      <div className="canopy-band">
         <p className="canopy-title" aria-hidden="true">
           PYRA
         </p>
