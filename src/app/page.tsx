@@ -42,7 +42,7 @@ export default function Home() {
             </nav>
           </header>
 
-          <div className="hero-copy">
+          <HeroSeason>
             <h1 id="hero-title">If a fire starts here, how large could it grow?</h1>
             <p className="hero-lede">
               PYRA estimates the burned area of a wildfire from what is known before it ignites: the place, the time of year, the climate and the vegetation. It is
@@ -54,12 +54,10 @@ export default function Home() {
                 See the data audit
               </IgniteButton>
             </div>
-          </div>
-
-          <HeroSeason />
+          </HeroSeason>
 
           <p className="hero-facts">
-            {formatInt(totals.events)} fires · {totals.regions} regions in {totals.countries} countries · {totals.firstYear}–{totals.lastYear}
+            {formatInt(totals.events)} fires · {totals.regions} regions in {totals.countries} countries · {totals.firstYear}–{totals.lastYear} · drag the Earth, select a region
           </p>
         </section>
 

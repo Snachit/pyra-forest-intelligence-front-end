@@ -175,14 +175,14 @@ function Marker({ region, order, selected, hovered, reducedMotion, intensity, on
       level.current += (activity - level.current) * k;
       dot.current?.color.lerp(target, k);
       ring.current?.color.lerp(target, k);
-      grow = 0.62 + level.current * 0.95;
+      grow = 0.55 + level.current * 0.75;
     }
     group.current.scale.setScalar(Math.max(0.0001, ease * emphasis * grow));
     if (halo.current) {
       const pulse = selected && !reducedMotion ? 1 + ((clock.elapsedTime * 0.8) % 1) * 1.1 : 1.2;
       halo.current.scale.setScalar(pulse);
       const material = halo.current.material as THREE.MeshBasicMaterial;
-      const rest = activity === null ? 0.14 : 0.06 + level.current * 0.42;
+      const rest = activity === null ? 0.14 : 0.03 + level.current * 0.24;
       material.opacity = selected ? (reducedMotion ? 0.5 : 0.65 * (1 - ((clock.elapsedTime * 0.8) % 1))) : hovered ? 0.35 : rest;
     }
   });

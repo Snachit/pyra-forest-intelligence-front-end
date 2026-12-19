@@ -1,14 +1,15 @@
 "use client";
 
 /**
- * The hero stage: the whole Earth with the 42 regions lit by how active each
- * one is in the selected month, relative to its own peak month (real counts
- * from the dataset). The month plays through one year once, starting and
+ * The hero: a large Earth centred behind the headline, with the 42 regions lit
+ * by how active each one is in the selected month, relative to its own peak
+ * month (real counts from the dataset). The page's copy is passed as children
+ * and sits centred on the planet, with the month bar under it. The month plays through one year once, starting and
  * ending on the current month, then stays put; the visitor can replay, pause
  * or pick a month. Clicking a region opens the estimator for it.
  */
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Globe } from "@/components/globe/globe";
 import { formatInt } from "@/lib/format";
 import { MONTHS_SHORT, stats, type Region } from "@/lib/stats";
@@ -39,7 +40,7 @@ function useCurrentMonth() {
   );
 }
 
-export function HeroSeason() {
+export function HeroSeason({ children }: { children: ReactNode }) {
   const router = useRouter();
   const reduced = usePrefersReducedMotion();
   const today = useCurrentMonth();
@@ -96,18 +97,21 @@ export function HeroSeason() {
     `${r.country} · ${MONTHS_SHORT[month]}: ${formatInt(r.monthCounts[month])} fires, peak ${MONTHS_SHORT[peakMonth.get(r.id) ?? 0]}`;
 
   return (
-    <div className="hero-stage">
+    <>
       <Globe
         className="hero-globe"
         regions={stats.regions}
-        distance={3.85}
-        initialView={[22, 0]}
+        distance={4.05}
+        initialView={[24, -18]}
         intensity={intensity}
         labelDetail={labelDetail}
         onSelect={(id) => router.push(`/dashboard/estimator?region=${id}`)}
       />
-      <SeasonScrubber month={month} playing={autoplay} nearPeak={nearPeak} onToggle={toggle} onPick={pick} />
-      <p className="hero-hint">Drag to turn the Earth. Select a region to estimate a fire there.</p>
-    </div>
+      <div className="hero-veil" aria-hidden="true" />
+      <div className="hero-copy">
+        {children}
+        <SeasonScrubber month={month} playing={autoplay} nearPeak={nearPeak} onToggle={toggle} onPick={pick} />
+      </div>
+    </>
   );
 }

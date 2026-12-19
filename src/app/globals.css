@@ -526,49 +526,47 @@ select {
    Landing
    ========================================================================= */
 
+/* A large Earth centred behind the headline. The canvas is bigger than the
+   planet, so its atmosphere never touches the canvas edge. */
 .hero {
-  --globe: min(72vh, 46vw, 760px);
+  --globe: min(112vh, 124vw);
   position: relative;
   min-height: 100svh;
   overflow: hidden;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto 1fr auto;
-  column-gap: clamp(24px, 4vw, 72px);
-  padding: 0 var(--pad);
-}
-/* A faint forest glow behind the planet. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(42% 58% at 74% 52%, rgba(47, 191, 113, 0.1), transparent 70%);
-}
-.hero-stage {
-  grid-column: 2;
-  grid-row: 2 / 4;
-  align-self: center;
-  display: grid;
   justify-items: center;
-  gap: 14px;
-  padding: 8px 0 28px;
+  padding: 0 var(--pad);
+  text-align: center;
 }
 .hero-globe {
-  position: relative;
+  position: absolute;
+  z-index: 0;
+  top: 53%;
+  left: 50%;
   width: var(--globe);
   height: var(--globe);
+  transform: translate(-50%, -50%);
+}
+/* Darkens the planet's face behind the text, and the top and bottom edges. */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(min(640px, 50vw) min(400px, 44vh) at 50% 54%, rgba(5, 9, 7, 0.93), rgba(5, 9, 7, 0.84) 55%, rgba(5, 9, 7, 0.4) 82%, transparent 100%),
+    linear-gradient(180deg, rgba(5, 9, 7, 0.85) 0%, transparent 18%, transparent 82%, rgba(5, 9, 7, 0.9) 100%);
 }
 .hero-facts {
-  grid-column: 1;
+  position: relative;
+  z-index: 2;
   grid-row: 3;
-  align-self: end;
-  padding: 0 0 32px;
+  padding: 0 0 28px;
   color: var(--haze);
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 12.5px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -576,8 +574,9 @@ select {
 .season {
   display: grid;
   justify-items: center;
-  gap: 12px;
-  width: min(100%, 520px);
+  gap: 10px;
+  width: min(100%, 440px);
+  margin: 44px auto 0;
 }
 .season-bar {
   display: flex;
@@ -589,8 +588,8 @@ select {
   display: grid;
   flex: none;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   background: var(--night);
@@ -611,8 +610,8 @@ select {
   display: grid;
   justify-items: center;
   align-content: end;
-  gap: 6px;
-  height: 52px;
+  gap: 5px;
+  height: 40px;
   padding: 0 0 2px;
   border: 0;
   border-radius: 6px;
@@ -623,7 +622,7 @@ select {
 .season-months i {
   width: 100%;
   max-width: 22px;
-  height: calc(var(--h) * 28px);
+  height: calc(var(--h) * 20px);
   min-height: 3px;
   border-radius: 2px;
   background: var(--line-strong);
@@ -654,7 +653,7 @@ select {
   gap: 4px 14px;
   margin: 0;
   color: var(--haze);
-  font-size: 13.5px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 .season-caption strong {
@@ -663,6 +662,7 @@ select {
 }
 .site-header {
   grid-column: 1 / -1;
+  justify-self: stretch;
   position: relative;
   z-index: 2;
   display: flex;
@@ -687,13 +687,14 @@ select {
 .hero-copy {
   position: relative;
   z-index: 2;
-  grid-column: 1;
   grid-row: 2;
   align-self: center;
-  max-width: 640px;
-  padding: 4vh 0;
+  max-width: 860px;
+  padding: 2vh 0 4vh;
+  pointer-events: none;
 }
-.hero-copy > * {
+.hero-actions,
+.season {
   pointer-events: auto;
 }
 .hero-copy h1 {
@@ -702,24 +703,23 @@ select {
   font-size: clamp(40px, 5.6vw, 82px);
   line-height: 0.98;
   letter-spacing: -0.045em;
-  max-width: 14ch;
+  max-width: 13ch;
+  margin-inline: auto;
+  text-shadow: 0 2px 30px rgba(5, 9, 7, 0.8);
 }
 .hero-lede {
-  margin-top: 28px;
-  max-width: 50ch;
+  margin: 26px auto 0;
+  max-width: 54ch;
   font-size: 17px;
   color: var(--text);
+  text-shadow: 0 1px 18px rgba(5, 9, 7, 0.9);
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
-  margin-top: 36px;
-}
-.hero-hint {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--dim);
+  margin-top: 34px;
 }
 
 /* ---------- splash (src/components/hud/splash.tsx) ----------
@@ -3229,34 +3229,20 @@ select {
   }
 }
 
-/* Hero stacks below 860 px: copy, then the globe and its month bar. */
+/* Below 860 px the planet grows past the screen edges behind the text. */
 @media (max-width: 860px) {
   .hero {
-    --globe: min(100%, 520px);
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
-  }
-  .hero::before {
-    background: radial-gradient(70% 40% at 50% 64%, rgba(47, 191, 113, 0.1), transparent 70%);
-  }
-  .hero-copy {
-    padding: 2vh 0 0;
-  }
-  .hero-stage {
-    grid-column: 1;
-    grid-row: 3;
-    width: 100%;
+    --globe: min(112vh, 175vw);
   }
   .hero-globe {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    max-width: 520px;
+    top: 55%;
   }
-  .hero-facts {
-    grid-row: 4;
-    align-self: start;
-    justify-self: center;
-    text-align: center;
+  .hero-veil {
+    background:
+      radial-gradient(96vw 54vh at 50% 52%, rgba(5, 9, 7, 0.93), rgba(5, 9, 7, 0.84) 60%, rgba(5, 9, 7, 0.4) 85%, transparent 100%),
+      linear-gradient(180deg, rgba(5, 9, 7, 0.85) 0%, transparent 16%, transparent 84%, rgba(5, 9, 7, 0.9) 100%);
+  }
+  .season {
+    margin-top: 32px;
   }
 }
