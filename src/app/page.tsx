@@ -26,7 +26,7 @@ const stateText = { done: "Done", next: "In progress", pending: "Not started", r
 export default function Home() {
   return (
     <>
-      <main className="landing">
+      <main className="landing" id="top">
         <section className="hero" aria-labelledby="hero-title">
           <HeroGlobe />
           <div className="hero-veil" aria-hidden="true" />
@@ -176,35 +176,49 @@ export default function Home() {
         </section>
       </main>
 
-      <CanopyFooter>
-        <div className="site-footer">
+      <CanopyFooter
+        bottom={
+          <>
+            <span>© 2026 PYRA, Forest Intelligence. An academic project, not a forecast.</span>
+            <a href="#top" className="footer-top">
+              Back to top
+            </a>
+          </>
+        }
+      >
         <div className="footer-brand">
           <Wordmark withTagline />
-          <p>An academic machine-learning project, 2026.</p>
+          <p>Estimates how large a wildfire could grow if one starts, from what is known before ignition.</p>
           <Credits />
         </div>
-        <dl className="footer-status">
-          <div>
-            <dt>Dataset</dt>
-            <dd>
-              <StatusChip kind="real">Audited</StatusChip>
-              <code title={stats.source.sha256}>sha256 {stats.source.sha256.slice(0, 12)}</code>
-            </dd>
-          </div>
-          <div>
-            <dt>Model</dt>
-            <dd>
-              <StatusChip kind="pending" />
-            </dd>
-          </div>
-        </dl>
-        <nav className="footer-nav" aria-label="Footer">
+        <nav className="footer-col" aria-label="Explore">
+          <h2>Explore</h2>
           <Link href="/dashboard">Overview</Link>
-          <Link href="/dashboard/seasons">Seasons</Link>
+          <Link href="/dashboard/seasons">Seasons &amp; history</Link>
           <Link href="/dashboard/audit">Data audit</Link>
-          <Link href="/dashboard/estimator">Estimator</Link>
-          <Link href="/dashboard/model">Model</Link>
         </nav>
+        <nav className="footer-col" aria-label="Model">
+          <h2>Model</h2>
+          <Link href="/dashboard/estimator">Estimator</Link>
+          <Link href="/dashboard/model">Model card</Link>
+        </nav>
+        <div className="footer-col">
+          <h2>Status</h2>
+          <dl className="footer-status">
+            <div>
+              <dt>Dataset</dt>
+              <dd>
+                <StatusChip kind="real">Audited</StatusChip>
+                <code title={stats.source.sha256}>{stats.source.sha256.slice(0, 12)}</code>
+              </dd>
+            </div>
+            <div>
+              <dt>Model</dt>
+              <dd>
+                <StatusChip kind="pending" />
+              </dd>
+            </div>
+          </dl>
         </div>
       </CanopyFooter>
     </>

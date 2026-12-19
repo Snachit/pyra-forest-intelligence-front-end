@@ -6,7 +6,7 @@
  *   pending  → needs the trained model; the backend is not connected yet
  *   live     → answered by the FastAPI model
  */
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export type StatusKind = "real" | "baseline" | "pending" | "live" | "offline";
 
@@ -89,8 +89,7 @@ export function PageHeader({ title, lede, children }: { title: string; lede: Rea
  * satellite. Solid fills so it stays crisp at favicon size.
  *
  * Layers, back to front: back orbit · tree (with a dark cut-out edge) · front arc · spark.
- * Hover animation (CSS, see .mark in globals.css): the spark sweeps the orbit,
- * the flame flickers and three embers rise.
+ * Hover (CSS, see .mark in globals.css): the flame flickers gently and the orbit brightens.
  */
 export const MARK = {
   orbit: { cx: 16, cy: 22.5, rx: 13.8, ry: 3.6, rotate: -10 },
@@ -125,30 +124,17 @@ export function Mark({ size = 30 }: { size?: number }) {
           <path className="mark-core" d={MARK.core} fill="var(--spark)" />
         </g>
       </g>
-      <g className="mark-embers" fill="var(--spark)">
-        <circle cx="14.6" cy="4.2" r="0.85" />
-        <circle cx="17.4" cy="3.4" r="0.7" />
-        <circle cx="16" cy="2.4" r="0.55" />
-      </g>
       <path className="mark-spark" d={MARK.frontArc} pathLength={100} fill="none" stroke="var(--spark)" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   );
 }
-
-const LETTERS = ["P", "Y", "R", "A"];
 
 export function Wordmark({ withTagline = false }: { withTagline?: boolean }) {
   return (
     <span className="wordmark">
       <Mark />
       <span className="wordmark-text">
-        <span className="wordmark-name" aria-label="PYRA">
-          {LETTERS.map((letter, i) => (
-            <span key={letter} aria-hidden="true" style={{ "--i": i } as CSSProperties}>
-              {letter}
-            </span>
-          ))}
-        </span>
+        <span className="wordmark-name">PYRA</span>
         {withTagline && <span className="wordmark-tagline">Forest Intelligence</span>}
       </span>
     </span>

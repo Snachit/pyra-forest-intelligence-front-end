@@ -11,8 +11,8 @@
  *   front, then cool back to green.
  * - The last 12 hits are kept in a ring buffer, so trails linger and overlap.
  *
- * Pointer events are read from `target` (the whole footer), so the content
- * on top of the canvas stays clickable.
+ * Pointer events are read from `target` (the canopy band), so the name drawn
+ * on top of the canvas does not block them.
  */
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
@@ -146,6 +146,7 @@ function Field({ target, motion }: { target: HTMLElement | null; motion: boolean
 
     const ignite = (event: PointerEvent, force: boolean) => {
       const rect = gl.domElement.getBoundingClientRect();
+      if (event.clientY < rect.top || event.clientY > rect.bottom) return;
       ndc.set(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1);
       raycaster.setFromCamera(ndc, camera);
       if (!raycaster.ray.intersectPlane(plane, point)) return;

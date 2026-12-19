@@ -150,11 +150,6 @@ select {
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
-.mark-embers circle {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
 .mark-spark {
   stroke-dasharray: 4 200;
   stroke-dashoffset: -74;
@@ -188,100 +183,20 @@ select {
   border-radius: var(--radius-sm);
 }
 
-/* Hover: the satellite sweeps the orbit, the flame flickers, embers rise,
-   and the letters catch fire one after another. */
-:is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark {
-  filter: drop-shadow(0 0 12px rgba(255, 74, 43, 0.5));
-}
+/* Hover: the flame flickers gently and the orbit brightens. Nothing else moves. */
 :is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-orbit {
   opacity: 0.9;
 }
-:is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-spark {
-  animation: mark-sweep 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
 :is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-flame {
-  animation: mark-flicker 0.9s ease-in-out infinite;
-}
-:is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-core {
-  animation: mark-core 0.6s ease-in-out infinite alternate;
-}
-:is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-embers circle {
-  animation: mark-ember 1.3s ease-out infinite;
-}
-:is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-embers circle:nth-child(2) {
-  animation-delay: 0.4s;
-}
-:is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-embers circle:nth-child(3) {
-  animation-delay: 0.8s;
-}
-:is(.wordmark-link:hover, .wordmark-link:focus-visible) .wordmark-name span {
-  animation: letter-ignite 0.9s calc(var(--i) * 70ms) cubic-bezier(0.3, 0.7, 0.4, 1) both;
-}
-:is(.wordmark-link:hover, .wordmark-link:focus-visible) .wordmark-tagline {
-  transform: translateX(2px);
-  color: var(--leaf);
-}
-@keyframes mark-sweep {
-  from {
-    stroke-dashoffset: 6;
-  }
-  to {
-    stroke-dashoffset: -100;
-  }
+  animation: mark-flicker 1.6s ease-in-out infinite;
 }
 @keyframes mark-flicker {
   0%,
   100% {
-    transform: scale(1, 1) skewX(0deg);
+    transform: scale(1, 1);
   }
-  25% {
-    transform: scale(0.96, 1.08) skewX(-3deg);
-  }
-  55% {
-    transform: scale(1.03, 0.95) skewX(2deg);
-  }
-  80% {
-    transform: scale(0.98, 1.05) skewX(-1deg);
-  }
-}
-@keyframes mark-core {
-  from {
-    transform: scale(0.85, 0.8);
-  }
-  to {
-    transform: scale(1.05, 1.12);
-  }
-}
-@keyframes mark-ember {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(1);
-  }
-  20% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(1.5px, -7px) scale(0.3);
-  }
-}
-@keyframes letter-ignite {
-  0% {
-    color: var(--frost);
-    transform: translateY(0);
-  }
-  30% {
-    color: var(--leaf);
-    transform: translateY(-2px);
-  }
-  60% {
-    color: var(--blaze);
-    text-shadow: 0 0 12px rgba(255, 74, 43, 0.6);
-    transform: translateY(0);
-  }
-  100% {
-    color: var(--frost);
-    text-shadow: none;
+  50% {
+    transform: scale(0.97, 1.06);
   }
 }
 
@@ -379,187 +294,85 @@ select {
   width: 100%;
 }
 
-/* ---------- "Ignite" buttons (src/components/hud/ignite-button.tsx) ----------
-   --x / --y: cursor inside the button. --mx / --my: magnetic offset. */
+/* ---------- buttons (src/components/hud/ignite-button.tsx) ----------
+   Calm by design: a colour shift and a 3px arrow nudge on hover, nothing else. */
 
 .ignite {
-  --x: 50%;
-  --y: 50%;
-  --mx: 0px;
-  --my: 0px;
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  height: 52px;
-  padding: 0 26px;
-  border: 0;
+  justify-content: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  color: var(--frost);
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.005em;
   white-space: nowrap;
   cursor: pointer;
-  translate: var(--mx) var(--my);
   transition:
-    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.35s ease,
-    background-color 0.3s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 .ignite.ignite-has-arrow {
-  padding-right: 8px;
+  padding-right: 6px;
 }
 .ignite:active {
   scale: 0.985;
 }
-/* The edge: a 1px gradient ring drawn with a mask. */
-.ignite::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  padding: 1px;
-  border-radius: inherit;
-  background: var(--edge);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  transition: opacity 0.3s ease;
-}
-.ignite-glow {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  border-radius: inherit;
-  background: var(--glow);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-.ignite:hover .ignite-glow,
-.ignite:focus-visible .ignite-glow {
-  opacity: 1;
-}
-.ignite-label {
-  position: relative;
-}
-
-/* Primary: a dark pill with a fire edge. */
-.ignite-primary {
-  --edge: linear-gradient(115deg, rgba(255, 74, 43, 0.95), rgba(255, 122, 43, 0.75) 45%, rgba(255, 181, 71, 0.9));
-  --glow: radial-gradient(160px circle at var(--x) var(--y), rgba(255, 90, 46, 0.42), rgba(255, 74, 43, 0.08) 55%, transparent 75%);
-  background:
-    radial-gradient(130% 160% at 0% 0%, rgba(255, 74, 43, 0.16), transparent 55%),
-    #150d0a;
-  box-shadow:
-    0 1px 0 rgba(255, 200, 160, 0.12) inset,
-    0 10px 30px -16px rgba(255, 74, 43, 0.8);
-}
-.ignite-primary:hover {
-  box-shadow:
-    0 1px 0 rgba(255, 200, 160, 0.16) inset,
-    0 16px 44px -14px rgba(255, 74, 43, 0.85);
-}
-.ignite-chip {
-  position: relative;
+.ignite-arrow {
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
   flex: none;
-  overflow: hidden;
   border-radius: 50%;
-  background: var(--fire-gradient);
-  color: #fff6ee;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.2s ease;
 }
-.ignite-chip svg {
-  position: absolute;
-  transition: transform 0.45s cubic-bezier(0.7, 0, 0.2, 1);
+.ignite-arrow svg {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.ignite-chip svg:last-child {
-  transform: translateX(-160%);
-}
-.ignite:hover .ignite-chip {
-  transform: rotate(-8deg) scale(1.04);
-}
-.ignite:hover .ignite-chip svg:first-child {
-  transform: translateX(160%);
-}
-.ignite:hover .ignite-chip svg:last-child {
-  transform: translateX(0);
-}
-/* Embers rising from the top edge on hover. */
-.ignite-embers {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  top: 2px;
-  height: 0;
-  pointer-events: none;
-}
-.ignite-embers i {
-  position: absolute;
-  bottom: 0;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--spark);
-  box-shadow: 0 0 6px rgba(255, 181, 71, 0.9);
-  opacity: 0;
-}
-.ignite-embers i:nth-child(1) { left: 8%; --dx: -4px; animation-delay: 0s; }
-.ignite-embers i:nth-child(2) { left: 30%; --dx: 3px; animation-delay: 0.35s; }
-.ignite-embers i:nth-child(3) { left: 52%; --dx: -2px; animation-delay: 0.7s; }
-.ignite-embers i:nth-child(4) { left: 72%; --dx: 5px; animation-delay: 0.2s; }
-.ignite-embers i:nth-child(5) { left: 92%; --dx: -3px; animation-delay: 0.55s; }
-.ignite:hover .ignite-embers i {
-  animation: ignite-ember 1.4s ease-out infinite;
-}
-@keyframes ignite-ember {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) scale(1);
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--dx), -26px) scale(0.2);
-  }
+.ignite:hover .ignite-arrow svg {
+  transform: translateX(3px);
 }
 
-/* Ghost: glass, with a green edge that lights up around the cursor. */
+/* Primary: solid fire red, the arrow in a darker disc. */
+.ignite-primary {
+  color: #fff7f2;
+  background: var(--fire);
+}
+.ignite-primary:hover {
+  background: #ff5f3a;
+}
+.ignite-primary .ignite-arrow {
+  background: rgba(60, 8, 2, 0.28);
+}
+
+/* Secondary: outlined in forest green. */
 .ignite-ghost {
-  --edge: radial-gradient(140px circle at var(--x) var(--y), rgba(127, 224, 166, 0.95), rgba(47, 191, 113, 0.3) 60%), rgba(47, 191, 113, 0.3);
-  --glow: radial-gradient(150px circle at var(--x) var(--y), rgba(47, 191, 113, 0.16), transparent 70%);
-  background: rgba(12, 22, 17, 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  color: var(--frost);
+  background: transparent;
+  border-color: rgba(47, 191, 113, 0.38);
 }
-.ignite-ghost:not(:hover)::before {
-  background: rgba(47, 191, 113, 0.3);
+.ignite-ghost:hover {
+  border-color: var(--canopy);
+  background: rgba(47, 191, 113, 0.08);
 }
-.ignite-trail {
-  display: inline-flex;
+.ignite-ghost .ignite-arrow {
+  width: auto;
+  height: auto;
   color: var(--leaf);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.ignite-ghost:hover .ignite-trail {
-  transform: translateX(3px);
 }
 
 .ignite-block {
   width: 100%;
-  justify-content: center;
 }
 .ignite-block.ignite-has-arrow {
-  padding-left: 50px;
+  padding-left: 48px;
 }
 .ignite-block .ignite-label {
   flex: 1;
@@ -568,37 +381,14 @@ select {
 
 .ignite:disabled {
   cursor: not-allowed;
-  translate: none;
   color: var(--dim);
   background: var(--deck-2);
-  box-shadow: none;
+  border-color: var(--line);
 }
-.ignite:disabled::before {
-  background: var(--line-strong);
-}
-.ignite:disabled .ignite-glow,
-.ignite:disabled .ignite-embers {
-  display: none;
-}
-.ignite:disabled .ignite-chip {
-  background: var(--deck);
-  color: var(--dim);
+.ignite:disabled .ignite-arrow,
+.ignite:disabled .ignite-arrow svg {
   transform: none;
-}
-.ignite:disabled .ignite-chip svg {
-  transform: none;
-}
-.ignite:disabled .ignite-chip svg:last-child {
-  display: none;
-}
-
-@media (hover: none), (prefers-reduced-motion: reduce) {
-  .ignite {
-    translate: none;
-  }
-  .ignite-embers {
-    display: none;
-  }
+  background: transparent;
 }
 
 .icon-button {
@@ -1013,33 +803,63 @@ select {
 
 /* ---------- footer ---------- */
 
-.site-footer {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 40px;
-  padding: 48px var(--pad) 56px;
-  border-top: 1px solid var(--line);
-  background: var(--night);
-}
-/* ---------- living canopy footer (src/components/landing/canopy-*.tsx) ---------- */
+/* ---------- landing footer (src/components/landing/canopy-*.tsx) ---------- */
 
 .canopy-footer {
   position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: max(580px, 72vh);
-  overflow: hidden;
   border-top: 1px solid var(--line);
   background: var(--void);
+}
+.footer-main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 48px;
+  padding: 72px var(--pad) 40px;
+}
+.footer-brand p {
+  margin-top: 16px;
+  max-width: 36ch;
+  font-size: 14.5px;
+  color: var(--haze);
+}
+.footer-col {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.footer-col h2 {
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--dim);
+}
+.footer-col a {
+  width: fit-content;
+  font-size: 15px;
+  color: var(--text);
+  transition: color 0.15s ease;
+}
+.footer-col a:hover {
+  color: var(--frost);
+}
+
+/* The canopy band: the name sits in front of the field, so it is never hidden. */
+.canopy-band {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(220px, 26vw, 400px);
+  overflow: hidden;
 }
 .canopy-stage {
   position: absolute;
   inset: 0;
   z-index: 0;
   /* Fallback when WebGL is unavailable: a soft canopy glow. */
-  background: radial-gradient(90% 55% at 50% 100%, rgba(47, 191, 113, 0.14), transparent 70%);
+  background: radial-gradient(80% 70% at 50% 100%, rgba(47, 191, 113, 0.14), transparent 70%);
 }
 .canopy-stage > div {
   position: absolute !important;
@@ -1050,91 +870,39 @@ select {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, var(--void) 0%, rgba(5, 9, 7, 0) 34%, rgba(5, 9, 7, 0) 62%, rgba(5, 9, 7, 0.55) 100%);
+  background: linear-gradient(180deg, var(--void) 0%, rgba(5, 9, 7, 0) 40%);
 }
 .canopy-title {
-  position: absolute;
-  left: 50%;
-  top: 15%;
+  position: relative;
   z-index: 1;
-  transform: translateX(-50%);
-  font-size: clamp(120px, 22vw, 380px);
+  margin: 0 0 0.04em;
+  font-size: clamp(120px, 23vw, 380px);
   font-weight: 800;
   line-height: 0.8;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.06em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(127, 224, 166, 0.26);
-  background: linear-gradient(180deg, rgba(232, 240, 234, 0.1), rgba(232, 240, 234, 0) 78%);
+  background: linear-gradient(180deg, #e8f0ea 0%, #b9cdbf 60%, #6fae87 100%);
   -webkit-background-clip: text;
   background-clip: text;
   pointer-events: none;
   user-select: none;
 }
-.canopy-hint {
-  position: absolute;
-  left: 50%;
-  top: 8%;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  transform: translateX(-50%);
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px var(--pad);
+  border-top: 1px solid var(--line);
   font-size: 13px;
+  color: var(--dim);
+}
+.footer-top {
   color: var(--haze);
-  white-space: nowrap;
-  pointer-events: none;
 }
-.canopy-hint::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--fire);
-  box-shadow: 0 0 0 0 rgba(255, 74, 43, 0.6);
-  animation: canopy-ping 2.4s ease-out infinite;
-}
-@keyframes canopy-ping {
-  0% {
-    box-shadow: 0 0 0 0 rgba(255, 74, 43, 0.55);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 9px rgba(255, 74, 43, 0);
-  }
-}
-.canopy-hint-touch {
-  display: none;
-}
-@media (hover: none) {
-  .canopy-hint-mouse {
-    display: none;
-  }
-  .canopy-hint-touch {
-    display: inline;
-  }
-}
-.canopy-strip {
-  position: relative;
-  z-index: 2;
-  margin: 0 var(--pad) 28px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: rgba(5, 9, 7, 0.58);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-}
-.canopy-strip .site-footer {
-  padding: 32px 36px;
-  border-top: 0;
-  background: transparent;
+.footer-top:hover {
+  color: var(--frost);
 }
 
-.footer-brand p {
-  margin-top: 14px;
-  color: var(--haze);
-  font-size: 14px;
-  max-width: 34ch;
-}
 .footer-status {
   margin: 0;
   display: grid;
@@ -1184,15 +952,6 @@ select {
 }
 .credits-repo:hover {
   border-color: var(--leaf);
-}
-.footer-nav {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  font-size: 15px;
-}
-.footer-nav a:hover {
-  color: var(--frost);
 }
 
 /* =========================================================================
@@ -2628,23 +2387,22 @@ select {
   .panel-globe {
     min-height: 360px;
   }
-  .site-footer {
-    grid-template-columns: 1fr;
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 640px) {
-  .canopy-footer {
-    min-height: 640px;
+  .footer-main {
+    gap: 32px;
+    padding-top: 56px;
   }
-  .canopy-title {
-    top: 16%;
-  }
-  .canopy-strip {
-    margin: 0 14px 14px;
-  }
-  .canopy-strip .site-footer {
-    padding: 24px 22px;
+  .footer-bottom {
+    flex-direction: column;
+    gap: 8px;
   }
   .hero {
     --globe: 190vw;
@@ -2715,9 +2473,6 @@ select {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .canopy-hint::before {
-    animation: none;
-  }
   *,
   *::before,
   *::after {
