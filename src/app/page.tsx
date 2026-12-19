@@ -1,9 +1,12 @@
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { LogHistogram } from "@/components/charts/charts";
 import { Icon } from "@/components/hud/icon";
 import { StatusChip, Wordmark } from "@/components/hud/hud";
 import { HeroGlobe } from "@/components/landing/hero-globe";
 import { CanopyFooter } from "@/components/landing/canopy-footer";
+import { LeakScanner } from "@/components/landing/leak-scanner";
+import { Reveal } from "@/components/landing/reveal";
 import { site } from "@/config/site";
 import { IgniteButton } from "@/components/hud/ignite-button";
 import { formatHa, formatInt, formatPct } from "@/lib/format";
@@ -14,14 +17,14 @@ const { totals, target } = stats;
 const pipeline = [
   { step: "Raw file", detail: `${formatInt(totals.events)} fires, ${totals.columns} columns, read-only`, state: "done" },
   { step: "Audit", detail: "Leakage and provenance checked, both reports written", state: "done" },
-  { step: "Feature policy", detail: "Only what is known before ignition", state: "done" },
+  { step: "Feature policy", detail: "Every column given one role, enforced in code", state: "done" },
   { step: "Time-based split", detail: "Train 2001–20, validate 2021–22, test 2023–26", state: "done" },
-  { step: "Models", detail: "Baselines, linear, random forest, XGBoost", state: "next" },
-  { step: "API", detail: "FastAPI serving the saved pipeline", state: "pending" },
-  { step: "Dashboard", detail: "Real data now, live estimates once the API runs", state: "ready" },
+  { step: "Models", detail: "Baselines, linear, random forest and XGBoost compared; model card written", state: "done" },
+  { step: "API", detail: "FastAPI serving the saved pipeline: /predict and /model/info", state: "done" },
+  { step: "Dashboard", detail: "Real data today; connecting the live estimates to the API", state: "current" },
 ] as const;
 
-const stateText = { done: "Done", next: "In progress", pending: "Not started", ready: "Waiting for API" } as const;
+const stateText = { done: "Done", current: "In progress" } as const;
 
 export default function Home() {
   return (
@@ -78,102 +81,108 @@ export default function Home() {
           <p className="hero-hint">Drag the globe. Select a region to estimate a fire there.</p>
         </section>
 
-        <section className="finding" aria-labelledby="finding-title">
-          <div className="finding-intro">
-            <h2 id="finding-title">A high score was easy. It would have been fake.</h2>
+        <Reveal className="leak-section" aria-labelledby="leak-title">
+          <div className="section-intro">
+            <h2 id="leak-title">A high score was easy. It would have been fake.</h2>
             <p>
-              The columns that predict burned area best are only known after a fire: its severity, its emissions, the evacuations. PYRA removes them, validates on
-              later years only, and reports the honest result, even when it is modest.
+              The columns that predict burned area best are only known after a fire: its severity, its emissions, the evacuations. The audit gave every one of
+              the {totals.columns} columns a single role, and the model may only use six of them.
             </p>
           </div>
-
-          <div className="finding-grid">
-            <article className="fact fact-wide">
-              <div className="fact-figure">
-                <span>{target.skewRaw.toFixed(1)}</span>
-                <span className="fact-arrow" aria-hidden="true">
-                  <Icon name="arrow" size={28} />
+          <LeakScanner />
+          <dl className="facts-strip">
+            <div className="fact-item fact-skew">
+              <dt>Skew of burned area, before and after a log transform</dt>
+              <dd>
+                <span className="fact-number">
+                  {target.skewRaw.toFixed(1)}
+                  <Icon name="arrow" size={26} />
+                  {target.skewLog.toFixed(2)}
                 </span>
-                <span>{target.skewLog.toFixed(2)}</span>
-              </div>
-              <h3>Skew of burned area, before and after a log transform</h3>
-              <p>
-                The largest 1 % of fires hold {formatPct(target.top1Share)} of all burned area. PYRA models log(1 + area), which turns a wall of tiny values and a
-                long tail into a near bell curve.
-              </p>
-              <LogHistogram compact />
-            </article>
+                <span className="fact-note">The largest 1 % of fires hold {formatPct(target.top1Share)} of all burned area, so PYRA models log(1 + area).</span>
+                <LogHistogram compact />
+              </dd>
+            </div>
+            <div className="fact-item">
+              <dt>of severity labels follow an exact rule on the answer</dt>
+              <dd>
+                <span className="fact-number">100 %</span>
+                <span className="fact-note">Severity, emissions and evacuations are derived from burned area. Using them would leak the target.</span>
+              </dd>
+            </div>
+            <div className="fact-item">
+              <dt>fires are dated after the file itself was written</dt>
+              <dd>
+                <span className="fact-number">300</span>
+                <span className="fact-note">With an ENSO index that is a sine wave and satellites used before launch, this points to generated data.</span>
+              </dd>
+            </div>
+          </dl>
+        </Reveal>
 
-            <article className="fact">
-              <div className="fact-figure">100 %</div>
-              <h3>of severity labels follow an exact rule on the answer</h3>
-              <p>Severity, emissions and evacuations are derived from burned area. Using them would leak the target, so they are excluded.</p>
-            </article>
-
-            <article className="fact">
-              <div className="fact-figure">300</div>
-              <h3>fires are dated after the file itself was written</h3>
-              <p>With an ENSO index that is a sine wave and satellites used before launch, this points to generated data. Results show method, not real-world skill.</p>
-            </article>
-          </div>
-        </section>
-
-        <section className="pipeline" aria-labelledby="pipeline-title">
-          <div className="pipeline-intro">
-            <h2 id="pipeline-title">From raw file to an estimate</h2>
+        <Reveal className="track-section" aria-labelledby="track-title">
+          <div className="section-intro">
+            <h2 id="track-title">From raw file to an estimate</h2>
             <p>Each stage is built and checked before the next one starts. This is where the project stands today.</p>
           </div>
-          <ol className="pipeline-track">
+          <ol className="track">
             {pipeline.map((p, i) => (
-              <li key={p.step} className={`pipeline-step pipeline-${p.state}`}>
-                <span className="pipeline-index">{i + 1}</span>
+              <li key={p.step} className={`track-step track-${p.state}`} style={{ "--i": i } as CSSProperties}>
+                <span className="track-node" aria-hidden="true">
+                  {p.state === "done" ? <Icon name="check" size={14} /> : <i />}
+                </span>
+                <span className="track-index">{String(i + 1).padStart(2, "0")}</span>
                 <strong>{p.step}</strong>
-                <span className="pipeline-detail">{p.detail}</span>
-                <span className="pipeline-state">{stateText[p.state]}</span>
+                <span className="track-detail">{p.detail}</span>
+                <span className="track-state">{stateText[p.state]}</span>
               </li>
             ))}
           </ol>
-        </section>
+        </Reveal>
 
-        <section className="scope" aria-labelledby="scope-title">
-          <h2 id="scope-title" className="sr-only">
-            What PYRA does and does not do
-          </h2>
-          <div className="scope-col">
-            <h3>PYRA estimates</h3>
-            <ul>
-              <li>
-                <Icon name="check" size={16} />
-                <span>How large a fire could grow, <em>given that one starts</em></span>
-              </li>
-              <li>
-                <Icon name="check" size={16} />
-                <span>A median in hectares, with a range, because single numbers hide how uncertain this is</span>
-              </li>
-              <li>
-                <Icon name="check" size={16} />
-                <span>Using only place, season, climate and vegetation</span>
-              </li>
-            </ul>
+        <Reveal className="verdict-section" aria-labelledby="verdict-title">
+          <div className="section-intro">
+            <h2 id="verdict-title">An estimate, not a forecast.</h2>
           </div>
-          <div className="scope-col scope-not">
-            <h3>PYRA does not</h3>
-            <ul>
-              <li>
-                <Icon name="minus" size={16} />
-                <span>Say whether a fire will start. The data has no fire-free days to learn from</span>
-              </li>
-              <li>
-                <Icon name="minus" size={16} />
-                <span>Forecast real fires. The dataset is very likely synthetic</span>
-              </li>
-              <li>
-                <Icon name="minus" size={16} />
-                <span>Use weather or drought values whose timing nobody can verify</span>
-              </li>
-            </ul>
+          <div className="verdict">
+            <article className="verdict-panel verdict-yes">
+              <h3>PYRA estimates</h3>
+              <ul>
+                <li>
+                  <Icon name="check" size={18} />
+                  <span>
+                    How large a fire could grow, <em>given that one starts</em>
+                  </span>
+                </li>
+                <li>
+                  <Icon name="check" size={18} />
+                  <span>A median in hectares, with a range, because single numbers hide how uncertain this is</span>
+                </li>
+                <li>
+                  <Icon name="check" size={18} />
+                  <span>Using only place, season, climate and vegetation</span>
+                </li>
+              </ul>
+            </article>
+            <article className="verdict-panel verdict-no">
+              <h3>PYRA does not</h3>
+              <ul>
+                <li>
+                  <Icon name="minus" size={18} />
+                  <span>Say whether a fire will start. The data has no fire-free days to learn from</span>
+                </li>
+                <li>
+                  <Icon name="minus" size={18} />
+                  <span>Forecast real fires. The dataset is very likely synthetic</span>
+                </li>
+                <li>
+                  <Icon name="minus" size={18} />
+                  <span>Use weather or drought values whose timing nobody can verify</span>
+                </li>
+              </ul>
+            </article>
           </div>
-        </section>
+        </Reveal>
       </main>
 
       <CanopyFooter

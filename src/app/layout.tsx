@@ -33,8 +33,9 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-// Restores the collapsed sidebar before first paint, so it never flashes open.
-const railScript = `try{if(localStorage.getItem("pyra.rail")==="collapsed")document.documentElement.dataset.rail="collapsed"}catch(e){}`;
+// Marks that JavaScript runs (reveal animations may hide content until played),
+// and restores the collapsed sidebar before first paint, so it never flashes open.
+const railScript = `document.documentElement.classList.add("js");try{if(localStorage.getItem("pyra.rail")==="collapsed")document.documentElement.dataset.rail="collapsed"}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -634,193 +634,508 @@ select {
   color: var(--dim);
 }
 
-/* ---------- finding ---------- */
+/* ---------- landing sections: shared ---------- */
 
-.finding,
-.pipeline,
-.scope {
+.leak-section,
+.track-section,
+.verdict-section {
   position: relative;
-  padding: clamp(80px, 12vw, 160px) var(--pad);
+  padding: clamp(96px, 13vw, 168px) var(--pad);
   border-top: 1px solid var(--line);
 }
-.finding-intro,
-.pipeline-intro {
-  max-width: 760px;
+.section-intro {
+  max-width: 780px;
 }
-.finding h2,
-.pipeline h2 {
+.section-intro h2 {
   font-family: var(--display);
   font-weight: 620;
-  font-size: clamp(28px, 3.4vw, 48px);
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  font-size: clamp(32px, 4.2vw, 60px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 }
-.finding-intro p,
-.pipeline-intro p {
+.section-intro p {
   margin-top: 22px;
   max-width: 58ch;
   font-size: 17px;
 }
-.finding-grid {
+
+/* ---------- 1. leak scanner ---------- */
+
+.leak {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
-  gap: 1px;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
   margin-top: 64px;
-  background: var(--line);
+}
+.leak-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  align-self: start;
+}
+.leak-key {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--text);
+  font-size: 15px;
+  text-align: left;
+  cursor: default;
+  transition: color 0.2s ease;
+}
+.leak-key:hover,
+.leak-key.is-on {
+  color: var(--frost);
+}
+.leak-count {
+  min-width: 2.2ch;
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.leak-key.leak-used .leak-count { color: var(--leaf); }
+.leak-key.leak-tested .leak-count { color: var(--spark); }
+.leak-key.leak-split .leak-count { color: var(--haze); }
+.leak-key.leak-removed .leak-count { color: var(--fire); }
+.leak-key.leak-target .leak-count { color: var(--frost); }
+
+.leak-board {
+  position: relative;
+  padding: 22px;
+  overflow: hidden;
   border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    linear-gradient(rgba(150, 200, 170, 0.035) 1px, transparent 1px) 0 0 / 100% 28px,
+    var(--night);
 }
-.fact {
-  background: var(--void);
-  padding: 32px 28px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+.leak-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
-.fact-figure {
+.leak-chip {
+  width: 100%;
+  padding: 9px 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(5, 9, 7, 0.5);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.3;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: default;
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.leak-chip.leak-used {
+  color: var(--leaf);
+  border-color: rgba(47, 191, 113, 0.45);
+  background: rgba(47, 191, 113, 0.1);
+}
+.leak-chip.leak-tested {
+  color: var(--spark);
+  border-color: rgba(255, 181, 71, 0.45);
+  border-style: dashed;
+  background: rgba(255, 181, 71, 0.05);
+}
+.leak-chip.leak-split {
+  color: var(--haze);
+  border-color: var(--line-strong);
+}
+.leak-chip.leak-removed {
+  color: rgba(255, 120, 92, 0.78);
+  border-color: rgba(255, 74, 43, 0.22);
+  background: rgba(255, 74, 43, 0.045);
+  text-decoration: line-through;
+  text-decoration-color: rgba(255, 74, 43, 0.75);
+}
+.leak-chip.leak-target {
+  color: #fff7f2;
+  border-color: var(--fire);
+  background: var(--fire);
+}
+.leak-grid.has-focus .leak-chip:not(.is-on) {
+  opacity: 0.28;
+}
+.leak-chip.is-active {
+  box-shadow: 0 0 0 1px currentColor;
+}
+.leak-scanline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--leaf) 20%, var(--leaf) 80%, transparent);
+  box-shadow: 0 0 18px 2px rgba(127, 224, 166, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+.leak-caption {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+  min-height: 3em;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--haze);
+}
+.leak-caption code {
+  font-size: 13px;
+  color: var(--frost);
+}
+.leak-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 12px;
+}
+.leak-tag.leak-used { color: var(--leaf); }
+.leak-tag.leak-tested { color: var(--spark); }
+.leak-tag.leak-split { color: var(--haze); }
+.leak-tag.leak-removed { color: var(--fire); }
+.leak-tag.leak-target { color: var(--frost); }
+
+.facts-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+  margin: 80px 0 0;
+  border-top: 1px solid var(--line);
+}
+.fact-item {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 36px 36px 0 0;
+}
+.fact-item + .fact-item {
+  padding-left: 36px;
+  border-left: 1px solid var(--line);
+}
+.fact-item dt {
+  order: 2;
+  max-width: 30ch;
+  color: var(--frost);
+  font-size: 16px;
+  font-weight: 500;
+}
+.fact-item dd {
+  display: contents;
+}
+.fact-number {
+  order: 1;
+  display: inline-flex;
   align-items: center;
   gap: 14px;
   font-family: var(--display);
   font-weight: 620;
-  font-size: clamp(40px, 4.4vw, 64px);
+  font-size: clamp(44px, 5vw, 76px);
   line-height: 1;
-  color: var(--ember);
   letter-spacing: -0.045em;
+  color: var(--fire);
 }
-.fact-wide .fact-figure span:last-child {
-  color: var(--flare);
-}
-.fact-arrow {
+.fact-number svg {
   color: var(--dim);
-  display: inline-flex;
 }
-.fact h3 {
-  font-size: 17px;
-  font-weight: 500;
-  max-width: 30ch;
-}
-.fact p {
+.fact-note {
+  order: 3;
+  max-width: 44ch;
+  font-size: 14.5px;
   color: var(--haze);
-  font-size: 15px;
-  max-width: 46ch;
 }
-.fact .chart {
-  margin-top: auto;
-  padding-top: 12px;
+.fact-item .chart {
+  order: 4;
+  margin-top: 12px;
 }
 
-/* ---------- pipeline (a real sequence, so it is numbered) ---------- */
+/* ---------- 2. progress track ---------- */
 
-.pipeline-track {
-  list-style: none;
-  margin: 56px 0 0;
-  padding: 0;
+.track {
+  --step-time: 0.2s;
+  position: relative;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  border-top: 1px solid var(--line-strong);
+  margin: 72px 0 0;
+  padding: 0;
+  list-style: none;
 }
-.pipeline-step {
+.track-step {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 26px 18px 0 0;
+  padding-right: 22px;
 }
-.pipeline-step::before {
+/* Each step draws the segment from its node to the next one: hairline ahead,
+   green once done, green into fire where it reaches the current step. */
+.track-step:not(:last-child)::before {
   content: "";
   position: absolute;
-  top: -4px;
-  left: 0;
-  width: 7px;
-  height: 7px;
+  top: 14.5px;
+  left: 15px;
+  width: 100%;
+  height: 1px;
+  background: var(--line-strong);
+  transform-origin: left center;
+}
+.track-done:not(:last-child)::before {
+  height: 2px;
+  background: linear-gradient(90deg, var(--moss), var(--canopy));
+}
+.track-done:has(+ .track-current)::before {
+  background: linear-gradient(90deg, var(--canopy), var(--blaze) 70%, var(--fire));
+  box-shadow: 0 0 14px rgba(255, 74, 43, 0.35);
+}
+.track-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 18px;
   border-radius: 50%;
-  background: var(--void);
-  border: 1px solid var(--haze);
 }
-.pipeline-done::before {
-  background: var(--ok);
-  border-color: var(--ok);
+.track-done .track-node {
+  border: 1px solid rgba(47, 191, 113, 0.7);
+  background: #0f2a1d;
+  color: var(--leaf);
 }
-.pipeline-next::before {
-  background: var(--ember);
-  border-color: var(--ember);
-  box-shadow: 0 0 0 4px rgba(255, 74, 43, 0.18);
+.track-current .track-node {
+  background: var(--fire);
+  box-shadow:
+    0 0 0 6px rgba(255, 74, 43, 0.16),
+    0 0 26px rgba(255, 74, 43, 0.6);
 }
-.pipeline-ready::before {
-  border-color: var(--signal);
+.track-current .track-node i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff7f2;
 }
-.pipeline-index {
+.track-index {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--dim);
 }
-.pipeline-step strong {
+.track-step strong {
   color: var(--frost);
-  font-weight: 500;
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
-.pipeline-detail {
+.track-detail {
   color: var(--haze);
   font-size: 14px;
   line-height: 1.5;
 }
-.pipeline-state {
+.track-state {
   margin-top: 4px;
   font-size: 13px;
-  color: var(--text);
+  font-weight: 500;
 }
-.pipeline-done .pipeline-state {
-  color: var(--ok);
+.track-done .track-state {
+  color: var(--leaf);
 }
-.pipeline-next .pipeline-state {
-  color: var(--ember);
-}
-.pipeline-pending .pipeline-state {
-  color: var(--dim);
-}
-.pipeline-ready .pipeline-state {
-  color: var(--signal);
+.track-current .track-state {
+  color: var(--fire);
 }
 
-/* ---------- scope ---------- */
+/* ---------- 3. verdict panels ---------- */
 
-.scope {
+.verdict {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(32px, 6vw, 96px);
+  gap: 20px;
+  margin-top: 56px;
 }
-.scope h3 {
+.verdict-panel {
+  position: relative;
+  isolation: isolate;
+  min-height: 380px;
+  padding: clamp(32px, 4vw, 56px);
+  overflow: hidden;
+  border: 1px solid;
+  border-radius: 20px;
+}
+.verdict-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-mask: linear-gradient(160deg, #000 0%, transparent 65%);
+  mask: linear-gradient(160deg, #000 0%, transparent 65%);
+}
+.verdict-yes {
+  border-color: rgba(47, 191, 113, 0.28);
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(47, 191, 113, 0.16), transparent 60%),
+    var(--night);
+}
+.verdict-yes::before {
+  background: radial-gradient(circle, rgba(127, 224, 166, 0.22) 1px, transparent 1.5px) 0 0 / 18px 18px;
+}
+.verdict-no {
+  border-color: rgba(255, 74, 43, 0.2);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 74, 43, 0.1), transparent 60%),
+    #0d0a09;
+}
+.verdict-no::before {
+  background: repeating-linear-gradient(135deg, rgba(255, 120, 92, 0.05) 0 1px, transparent 1px 12px);
+  -webkit-mask: linear-gradient(200deg, #000 0%, transparent 65%);
+  mask: linear-gradient(200deg, #000 0%, transparent 65%);
+}
+.verdict-panel h3 {
+  margin-bottom: 36px;
   font-family: var(--display);
   font-weight: 620;
-  font-size: clamp(22px, 2.2vw, 30px);
-  letter-spacing: -0.03em;
+  font-size: clamp(28px, 3vw, 44px);
+  letter-spacing: -0.035em;
 }
-.scope ul {
+.verdict-no h3 {
+  color: #f3dcd5;
+}
+.verdict-panel ul {
   list-style: none;
-  margin: 28px 0 0;
+  margin: 0;
   padding: 0;
 }
-.scope li {
-  display: grid;
-  grid-template-columns: 22px 1fr;
-  gap: 10px;
-  padding: 16px 0;
+.verdict-panel li {
+  display: flex;
+  gap: 14px;
+  padding: 18px 0;
   border-top: 1px solid var(--line);
-  font-size: 16px;
+  font-size: 17px;
+  color: var(--text);
 }
-.scope li svg {
+.verdict-panel li svg {
+  flex: none;
   margin-top: 4px;
-  color: var(--ok);
 }
-.scope-not li svg {
-  color: var(--ember);
+.verdict-yes li svg {
+  color: var(--leaf);
 }
-.scope em {
+.verdict-no li svg {
+  color: var(--fire);
+}
+.verdict-panel em {
   font-style: normal;
-  color: var(--frost);
+  color: var(--leaf);
 }
 
-/* ---------- footer ---------- */
+/* ---------- one-time reveals (src/components/landing/reveal.tsx) ----------
+   Hidden states apply only when JavaScript runs (html.js) and motion is welcome;
+   otherwise the final state shows straight away. */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. the scan line sweeps; each chip takes its colour as the line passes */
+  .js [data-reveal]:not([data-revealed]) .leak-chip {
+    color: var(--dim);
+    border-color: var(--line);
+    border-style: solid;
+    background: rgba(5, 9, 7, 0.5);
+    text-decoration-color: transparent;
+  }
+  [data-revealed] .leak-scanline {
+    animation: leak-scan 1.7s cubic-bezier(0.45, 0, 0.55, 1) 0.1s forwards;
+  }
+  [data-revealed] .leak-chip {
+    animation: leak-chip 0.45s ease calc(0.2s + var(--col) * 0.52s) backwards;
+  }
+  .js [data-reveal]:not([data-revealed]) .fact-item {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  [data-revealed] .fact-item {
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: 1.5s;
+  }
+  [data-revealed] .fact-item + .fact-item {
+    transition-delay: 1.6s;
+  }
+  [data-revealed] .fact-item:last-child {
+    transition-delay: 1.7s;
+  }
+
+  /* 2. the line draws node to node; each step appears as the line reaches it */
+  .js [data-reveal]:not([data-revealed]) .track-step::before {
+    transform: scaleX(0);
+  }
+  [data-revealed] .track-step::before {
+    transition: transform var(--step-time) linear;
+    transition-delay: calc(0.15s + var(--i) * var(--step-time));
+  }
+  .js [data-reveal]:not([data-revealed]) .track-step {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  [data-revealed] .track-step {
+    transition:
+      opacity 0.45s ease,
+      transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--i) * var(--step-time));
+  }
+
+  /* 3. the panels come in from their own side */
+  .js [data-reveal]:not([data-revealed]) .verdict-yes {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  .js [data-reveal]:not([data-revealed]) .verdict-no {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  [data-revealed] .verdict-panel {
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-revealed] .verdict-no {
+    transition-delay: 0.12s;
+  }
+}
+@keyframes leak-scan {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 2px);
+    opacity: 0;
+  }
+}
+@keyframes leak-chip {
+  from {
+    color: var(--dim);
+    border-color: var(--line);
+    background-color: rgba(5, 9, 7, 0.5);
+    text-decoration-color: transparent;
+  }
+}
 
 /* ---------- landing footer (src/components/landing/canopy-*.tsx) ---------- */
 
@@ -2325,15 +2640,58 @@ select {
 }
 
 @media (max-width: 1024px) {
-  .pipeline-track {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    row-gap: 36px;
+  .leak {
+    grid-template-columns: 1fr;
   }
-  .finding-grid {
+  .leak-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    column-gap: 20px;
+  }
+  .facts-strip {
     grid-template-columns: 1fr 1fr;
   }
-  .fact-wide {
+  .fact-skew {
     grid-column: 1 / -1;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+  }
+  .fact-skew + .fact-item {
+    padding-left: 0;
+    border-left: 0;
+  }
+  /* the track turns vertical */
+  .track {
+    grid-template-columns: 1fr;
+    row-gap: 30px;
+  }
+  .track-step {
+    padding: 0 0 0 52px;
+  }
+  .track-step:not(:last-child)::before {
+    top: 11px;
+    left: 14.5px;
+    width: 1px;
+    height: calc(100% + 30px);
+    transform-origin: center top;
+  }
+  .track-done:not(:last-child)::before {
+    width: 2px;
+    background: linear-gradient(180deg, var(--moss), var(--canopy));
+  }
+  .track-done:has(+ .track-current)::before {
+    background: linear-gradient(180deg, var(--canopy), var(--blaze) 70%, var(--fire));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js [data-reveal]:not([data-revealed]) .track-step::before {
+      transform: scaleY(0);
+    }
+  }
+  .track-node {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    margin: 0;
   }
   .grid-2-1,
   .grid-1-2,
@@ -2441,26 +2799,35 @@ select {
     grid-template-columns: 1fr 1fr;
     gap: 18px 24px;
   }
-  .finding-grid,
-  .scope,
+  .verdict,
+  .facts-strip,
   .evidence-grid,
   .honesty,
   .estimator-inputs,
   .field-pair {
     grid-template-columns: 1fr;
   }
-  .pipeline-track {
-    grid-template-columns: 1fr;
-    border-top: 0;
-    border-left: 1px solid var(--line-strong);
-    row-gap: 0;
+  .leak-grid {
+    grid-template-columns: 1fr 1fr;
   }
-  .pipeline-step {
-    padding: 0 0 26px 22px;
+  .leak-key {
+    gap: 10px;
+    font-size: 14px;
   }
-  .pipeline-step::before {
-    top: 6px;
-    left: -4px;
+  .leak-count {
+    font-size: 22px;
+  }
+  .leak-board {
+    padding: 14px;
+  }
+  .fact-item,
+  .fact-item + .fact-item {
+    padding: 28px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .verdict-panel {
+    min-height: 0;
   }
   .kpis {
     grid-template-columns: 1fr 1fr;
