@@ -3,7 +3,9 @@ import { LogHistogram } from "@/components/charts/charts";
 import { Icon } from "@/components/hud/icon";
 import { StatusChip, Wordmark } from "@/components/hud/hud";
 import { HeroGlobe } from "@/components/landing/hero-globe";
+import { CanopyFooter } from "@/components/landing/canopy-footer";
 import { site } from "@/config/site";
+import { IgniteButton } from "@/components/hud/ignite-button";
 import { formatHa, formatInt, formatPct } from "@/lib/format";
 import { stats } from "@/lib/stats";
 
@@ -46,13 +48,10 @@ export default function Home() {
               an academic machine-learning project, built on a dataset we audited and found to be synthetic.
             </p>
             <div className="hero-actions">
-              <Link href="/dashboard" className="button button-primary">
-                Open the dashboard
-                <Icon name="arrow" size={16} />
-              </Link>
-              <Link href="/dashboard/audit" className="button button-ghost">
+              <IgniteButton href="/dashboard">Open the dashboard</IgniteButton>
+              <IgniteButton href="/dashboard/audit" variant="ghost">
                 See the data audit
-              </Link>
+              </IgniteButton>
             </div>
           </div>
 
@@ -177,7 +176,8 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="site-footer">
+      <CanopyFooter>
+        <div className="site-footer">
         <div className="footer-brand">
           <Wordmark withTagline />
           <p>An academic machine-learning project, 2026.</p>
@@ -205,7 +205,8 @@ export default function Home() {
           <Link href="/dashboard/estimator">Estimator</Link>
           <Link href="/dashboard/model">Model</Link>
         </nav>
-      </footer>
+        </div>
+      </CanopyFooter>
     </>
   );
 }

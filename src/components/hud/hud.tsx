@@ -6,7 +6,7 @@
  *   pending  → needs the trained model; the backend is not connected yet
  *   live     → answered by the FastAPI model
  */
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export type StatusKind = "real" | "baseline" | "pending" | "live" | "offline";
 
@@ -83,33 +83,72 @@ export function PageHeader({ title, lede, children }: { title: string; lede: Rea
 }
 
 /**
- * The PYRA mark: one silhouette, half pine tree and half flame.
- * The stepped left edge is the forest; the curved right edge is the fire;
- * the inner spark is the ignition point the model reasons about.
- * Solid fills (no gradients) so it stays crisp at favicon size.
+ * The PYRA mark: a pine whose top tier is a flame, inside a tilted orbit.
+ * The orbit is the globe the dashboard is built around; it passes behind the
+ * tree and in front of the trunk. The amber dash on the front arc is a
+ * satellite. Solid fills so it stays crisp at favicon size.
+ *
+ * Layers, back to front: back orbit · tree (with a dark cut-out edge) · front arc · spark.
+ * Hover animation (CSS, see .mark in globals.css): the spark sweeps the orbit,
+ * the flame flickers and three embers rise.
  */
-export const MARK_PATHS = {
-  pine: "M16 2 L9.5 10.5 H12.5 L6.5 18 H10 L4.5 25 H14 V30 H16 Z",
-  flame: "M16 2 C18.2 5 19.4 9 18.6 13.4 C19.8 13 21.3 11.8 22 9 C23.5 12.8 27 15.5 27 20.5 C27 26 22.5 30 16 30 Z",
-  spark: "M19.2 27.2 C21.9 27 23.4 24.9 23 22.4 C22.7 20.6 21.4 19.4 20.9 17.6 C20 19.6 18.6 21 18.4 23.2 C18.2 25.3 18.6 26.6 19.2 27.2 Z",
+export const MARK = {
+  orbit: { cx: 16, cy: 22.5, rx: 13.8, ry: 3.6, rotate: -10 },
+  /** Lower half of the orbit, drawn over the trunk. */
+  frontArc: "M2.41 24.9 A13.8 3.6 -10 0 0 29.59 20.1",
+  tiers: ["M16 8.6 Q18.6 12.6 21.8 15.6 H10.2 Q13.4 12.6 16 8.6 Z", "M16 11.8 Q19.6 17.2 24 21.4 H8 Q12.4 17.2 16 11.8 Z"],
+  trunk: "M14.8 21 H17.2 V28.6 H14.8 Z",
+  flame:
+    "M16 1.6 C17.7 4.3 20.7 6.1 20.7 9.6 C20.7 12.3 18.6 13.7 16 13.7 C13.4 13.7 11.3 12.3 11.3 9.6 C11.3 7.6 12.6 6.5 13.5 5.4 C13.7 6.8 14.3 7.5 15.1 7.8 C14.7 5.6 15.1 3.5 16 1.6 Z",
+  core: "M16 7.6 C17.1 8.9 18.1 9.7 18.1 11 C18.1 12.3 17.2 13 16 13 C14.8 13 13.9 12.3 13.9 11 C13.9 9.9 15.1 9 16 7.6 Z",
+  /** Places the flame on the top tier (kept on an inner group so CSS can animate the outer one). */
+  flameFit: "translate(16 11.6) scale(0.72 0.8) translate(-16 -13.7)",
 };
 
 export function Mark({ size = 30 }: { size?: number }) {
+  const { cx, cy, rx, ry, rotate } = MARK.orbit;
+  const cut = "var(--mark-cut, var(--void))";
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="mark">
-      <path d={MARK_PATHS.pine} fill="var(--canopy)" />
-      <path d={MARK_PATHS.flame} fill="var(--fire)" />
-      <path d={MARK_PATHS.spark} fill="var(--spark)" />
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="mark" overflow="visible">
+      <ellipse className="mark-orbit" cx={cx} cy={cy} rx={rx} ry={ry} transform={`rotate(${rotate} ${cx} ${cy})`} fill="none" stroke="var(--canopy)" strokeWidth="1.15" />
+      <g className="mark-tree" stroke={cut} strokeWidth="1.5" paintOrder="stroke" strokeLinejoin="round">
+        {MARK.tiers.map((d) => (
+          <path key={d} d={d} fill="var(--canopy)" />
+        ))}
+        <path d={MARK.trunk} fill="var(--moss)" />
+      </g>
+      <path d={MARK.frontArc} fill="none" stroke={cut} strokeWidth="2.8" strokeLinecap="round" />
+      <path className="mark-front" d={MARK.frontArc} fill="none" stroke="var(--canopy)" strokeWidth="1.15" strokeLinecap="round" />
+      <g className="mark-flame">
+        <g transform={MARK.flameFit}>
+          <path d={MARK.flame} fill="var(--fire)" stroke={cut} strokeWidth="1.8" paintOrder="stroke" strokeLinejoin="round" />
+          <path className="mark-core" d={MARK.core} fill="var(--spark)" />
+        </g>
+      </g>
+      <g className="mark-embers" fill="var(--spark)">
+        <circle cx="14.6" cy="4.2" r="0.85" />
+        <circle cx="17.4" cy="3.4" r="0.7" />
+        <circle cx="16" cy="2.4" r="0.55" />
+      </g>
+      <path className="mark-spark" d={MARK.frontArc} pathLength={100} fill="none" stroke="var(--spark)" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   );
 }
+
+const LETTERS = ["P", "Y", "R", "A"];
 
 export function Wordmark({ withTagline = false }: { withTagline?: boolean }) {
   return (
     <span className="wordmark">
       <Mark />
       <span className="wordmark-text">
-        <span className="wordmark-name">PYRA</span>
+        <span className="wordmark-name" aria-label="PYRA">
+          {LETTERS.map((letter, i) => (
+            <span key={letter} aria-hidden="true" style={{ "--i": i } as CSSProperties}>
+              {letter}
+            </span>
+          ))}
+        </span>
         {withTagline && <span className="wordmark-tagline">Forest Intelligence</span>}
       </span>
     </span>

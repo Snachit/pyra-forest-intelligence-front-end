@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type IconName = "globe" | "season" | "audit" | "target" | "model" | "arrow" | "info" | "alert" | "back" | "check" | "close" | "minus" | "sidebar" | "menu" | "github" | "linkedin";
+export type IconName = "globe" | "season" | "audit" | "target" | "model" | "arrow" | "info" | "alert" | "back" | "check" | "close" | "minus" | "sidebar" | "menu" | "github" | "linkedin" | "chevron" | "pulse" | "home";
 
 const paths: Record<IconName, ReactNode> = {
   globe: (
@@ -57,6 +57,14 @@ const paths: Record<IconName, ReactNode> = {
     </>
   ),
   menu: <path d="M4 7h16M4 12h16M4 17h10" />,
+  chevron: <path d="m14.5 6-6 6 6 6" />,
+  pulse: <path d="M3 12h4l2.5-6 4 12 2.5-6H21" />,
+  home: (
+    <>
+      <path d="M4 10.5 12 4l8 6.5V20H4v-9.5Z" />
+      <path d="M9.5 20v-5.5h5V20" />
+    </>
+  ),
   github: (
     <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
   ),

@@ -17,6 +17,7 @@ import landPoints from "@/data/land-points.json";
 import { heatRgb, heatT } from "@/lib/heat";
 import { formatHa } from "@/lib/format";
 import { maxRegionMedian, minRegionMedian, stats, type Region } from "@/lib/stats";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const RADIUS = 1;
 
@@ -38,17 +39,6 @@ export type GlobeProps = {
   className?: string;
 };
 
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
-  return reduced;
-}
 
 /* ---------- static layers ---------- */
 

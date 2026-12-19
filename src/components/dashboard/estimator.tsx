@@ -10,6 +10,7 @@ import { SizeScale } from "@/components/charts/charts";
 import { Globe } from "@/components/globe/globe";
 import { Icon } from "@/components/hud/icon";
 import { Panel } from "@/components/hud/hud";
+import { IgniteButton } from "@/components/hud/ignite-button";
 import { estimate } from "@/lib/api/client";
 import type { Estimate, PredictRequest } from "@/lib/api/contract";
 import { formatHa, formatMonths } from "@/lib/format";
@@ -151,9 +152,9 @@ export function Estimator({ initialRegionId }: { initialRegionId: string }) {
               </p>
             )}
 
-            <button type="submit" className="button button-primary button-block" disabled={!valid || pending}>
+            <IgniteButton type="submit" block disabled={!valid || pending}>
               {pending ? "Estimating…" : "Estimate burned area"}
-            </button>
+            </IgniteButton>
           </form>
         </Panel>
       </div>

@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { SizeScale } from "@/components/charts/charts";
 import { Globe } from "@/components/globe/globe";
-import { Icon } from "@/components/hud/icon";
 import { Panel } from "@/components/hud/hud";
+import { IgniteButton } from "@/components/hud/ignite-button";
 import { formatHa, formatInt, formatLatLon, formatMonths } from "@/lib/format";
 import { heatColor, heatT } from "@/lib/heat";
 import { MONTHS_SHORT, maxRegionMedian, minRegionMedian, regionsById, stats } from "@/lib/stats";
@@ -72,10 +71,9 @@ export function RegionExplorer() {
           </div>
         </dl>
         <SizeScale region={selected} />
-        <Link href={`/dashboard/estimator?region=${selected.id}`} className="button button-primary button-block">
+        <IgniteButton href={`/dashboard/estimator?region=${selected.id}`} block>
           Estimate a fire in {selected.name}
-          <Icon name="arrow" size={16} />
-        </Link>
+        </IgniteButton>
       </Panel>
 
       <Panel
