@@ -998,7 +998,6 @@ select {
   gap: 12px;
 }
 .skew-number {
-  min-width: 3.2ch;
   font-family: var(--display);
   font-weight: 620;
   font-size: clamp(56px, 6.4vw, 96px);

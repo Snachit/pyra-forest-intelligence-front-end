@@ -39,7 +39,7 @@ const VIEW = {
     digits: 2,
     label: "log(1 + area)",
     describe: "Burned area after log(1 + area): close to a bell curve.",
-    axis: [formatHa(Math.expm1(logBins[0].from)), formatHa(Math.expm1(9)), formatHa(Math.expm1(logBins.at(-1)!.to))],
+    axis: [formatHa(Math.expm1(logBins[0].from)), formatHa(Math.expm1(9)), formatHa(target.max)],
     note: "Every fire on one scale, from a few hectares to tens of millions",
   },
 } as const;
