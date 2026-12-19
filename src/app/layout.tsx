@@ -36,9 +36,8 @@ export const viewport: Viewport = {
 
 // Runs before first paint:
 // - marks that JavaScript runs (reveal animations and the splash rely on it);
-// - skips the splash if it already played in this tab;
 // - restores the collapsed sidebar, so it never flashes open.
-const railScript = `(function(d){d.classList.add("js");try{if(sessionStorage.getItem("pyra.splash"))d.classList.add("splash-seen")}catch(e){}try{if(localStorage.getItem("pyra.rail")==="collapsed")d.dataset.rail="collapsed"}catch(e){}})(document.documentElement)`;
+const railScript = `(function(d){d.classList.add("js");try{if(localStorage.getItem("pyra.rail")==="collapsed")d.dataset.rail="collapsed"}catch(e){}})(document.documentElement)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

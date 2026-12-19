@@ -6,7 +6,7 @@ export const site = {
   name: "PYRA — Forest Intelligence",
   shortName: "PYRA",
   description:
-    "PYRA estimates how large a wildfire could grow if one starts, using only information known before ignition. An academic machine-learning project built on an audited, synthetic dataset.",
+    "PYRA estimates how large a wildfire could grow if one starts, using only information known before ignition. Built on an audited, synthetic dataset.",
   /** Public URL once deployed, e.g. https://pyra.example.com (used for share previews). */
   url: "",
   author: {

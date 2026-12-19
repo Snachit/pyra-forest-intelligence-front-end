@@ -48,7 +48,7 @@ export default function Home() {
             <h1 id="hero-title">If a fire starts here, how large could it grow?</h1>
             <p className="hero-lede">
               PYRA estimates the burned area of a wildfire from what is known before it ignites: the place, the time of year, the climate and the vegetation. It is
-              an academic machine-learning project, built on a dataset we audited and found to be synthetic.
+              a machine-learning project built on a dataset we audited and found to be synthetic.
             </p>
             <div className="hero-actions">
               <IgniteButton href="/dashboard">Open the dashboard</IgniteButton>
@@ -161,7 +161,7 @@ export default function Home() {
       <CanopyFooter
         bottom={
           <>
-            <span>© 2026 PYRA, Forest Intelligence. An academic project, not a forecast.</span>
+            <span>© 2026 PYRA, Forest Intelligence</span>
             <a href="#top" className="footer-top">
               Back to top
             </a>
