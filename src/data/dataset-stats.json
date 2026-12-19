@@ -1,0 +1,2177 @@
+{
+  "generatedAt": "2026-12-19T17:42:46.878Z",
+  "source": {
+    "file": "wildfire_events.csv",
+    "sha256": "c2daba4a11ef61f6ce0ca8f729624cbf620b316ccfeee32b9dff3c3604b8222c",
+    "bytes": 2251083,
+    "note": "Synthetic teaching dataset of unverified provenance (see reports/dataset_provenance.md)."
+  },
+  "totals": {
+    "events": 9277,
+    "columns": 39,
+    "regions": 42,
+    "countries": 25,
+    "continents": 7,
+    "firstYear": 2001,
+    "lastYear": 2026,
+    "firstDate": "2001-01-07",
+    "lastDate": "2026-12-27"
+  },
+  "target": {
+    "name": "burn_area_hectares",
+    "min": 3.9,
+    "max": 39125447.3,
+    "mean": 91184.34,
+    "median": 7790.1,
+    "quantiles": {
+      "0.01": 74.03,
+      "0.1": 594.64,
+      "0.25": 2033.1,
+      "0.5": 7790.1,
+      "0.75": 32795.6,
+      "0.9": 120003.48,
+      "0.99": 1143456.61,
+      "0.999": 10727419.39
+    },
+    "skewRaw": 31.67,
+    "skewLog": 0.12,
+    "top1Count": 92,
+    "top1Share": 0.52,
+    "over1MHa": 102,
+    "over10MHa": 11,
+    "logHistogram": [
+      {
+        "from": 0,
+        "to": 0.5,
+        "count": 0
+      },
+      {
+        "from": 0.5,
+        "to": 1,
+        "count": 0
+      },
+      {
+        "from": 1,
+        "to": 1.5,
+        "count": 0
+      },
+      {
+        "from": 1.5,
+        "to": 2,
+        "count": 1
+      },
+      {
+        "from": 2,
+        "to": 2.5,
+        "count": 2
+      },
+      {
+        "from": 2.5,
+        "to": 3,
+        "count": 5
+      },
+      {
+        "from": 3,
+        "to": 3.5,
+        "count": 12
+      },
+      {
+        "from": 3.5,
+        "to": 4,
+        "count": 32
+      },
+      {
+        "from": 4,
+        "to": 4.5,
+        "count": 60
+      },
+      {
+        "from": 4.5,
+        "to": 5,
+        "count": 110
+      },
+      {
+        "from": 5,
+        "to": 5.5,
+        "count": 182
+      },
+      {
+        "from": 5.5,
+        "to": 6,
+        "count": 246
+      },
+      {
+        "from": 6,
+        "to": 6.5,
+        "count": 365
+      },
+      {
+        "from": 6.5,
+        "to": 7,
+        "count": 495
+      },
+      {
+        "from": 7,
+        "to": 7.5,
+        "count": 632
+      },
+      {
+        "from": 7.5,
+        "to": 8,
+        "count": 785
+      },
+      {
+        "from": 8,
+        "to": 8.5,
+        "count": 865
+      },
+      {
+        "from": 8.5,
+        "to": 9,
+        "count": 921
+      },
+      {
+        "from": 9,
+        "to": 9.5,
+        "count": 832
+      },
+      {
+        "from": 9.5,
+        "to": 10,
+        "count": 815
+      },
+      {
+        "from": 10,
+        "to": 10.5,
+        "count": 737
+      },
+      {
+        "from": 10.5,
+        "to": 11,
+        "count": 583
+      },
+      {
+        "from": 11,
+        "to": 11.5,
+        "count": 521
+      },
+      {
+        "from": 11.5,
+        "to": 12,
+        "count": 360
+      },
+      {
+        "from": 12,
+        "to": 12.5,
+        "count": 263
+      },
+      {
+        "from": 12.5,
+        "to": 13,
+        "count": 184
+      },
+      {
+        "from": 13,
+        "to": 13.5,
+        "count": 119
+      },
+      {
+        "from": 13.5,
+        "to": 14,
+        "count": 64
+      },
+      {
+        "from": 14,
+        "to": 14.5,
+        "count": 40
+      },
+      {
+        "from": 14.5,
+        "to": 15,
+        "count": 8
+      },
+      {
+        "from": 15,
+        "to": 15.5,
+        "count": 20
+      },
+      {
+        "from": 15.5,
+        "to": 16,
+        "count": 6
+      },
+      {
+        "from": 16,
+        "to": 16.5,
+        "count": 7
+      },
+      {
+        "from": 16.5,
+        "to": 17,
+        "count": 2
+      },
+      {
+        "from": 17,
+        "to": 17.5,
+        "count": 3
+      }
+    ],
+    "rawHistogram": {
+      "binHa": 20000,
+      "limitHa": 400000,
+      "bins": [
+        {
+          "from": 0,
+          "to": 20000,
+          "count": 6196
+        },
+        {
+          "from": 20000,
+          "to": 40000,
+          "count": 1045
+        },
+        {
+          "from": 40000,
+          "to": 60000,
+          "count": 440
+        },
+        {
+          "from": 60000,
+          "to": 80000,
+          "count": 331
+        },
+        {
+          "from": 80000,
+          "to": 100000,
+          "count": 197
+        },
+        {
+          "from": 100000,
+          "to": 120000,
+          "count": 140
+        },
+        {
+          "from": 120000,
+          "to": 140000,
+          "count": 103
+        },
+        {
+          "from": 140000,
+          "to": 160000,
+          "count": 91
+        },
+        {
+          "from": 160000,
+          "to": 180000,
+          "count": 80
+        },
+        {
+          "from": 180000,
+          "to": 200000,
+          "count": 54
+        },
+        {
+          "from": 200000,
+          "to": 220000,
+          "count": 49
+        },
+        {
+          "from": 220000,
+          "to": 240000,
+          "count": 43
+        },
+        {
+          "from": 240000,
+          "to": 260000,
+          "count": 42
+        },
+        {
+          "from": 260000,
+          "to": 280000,
+          "count": 30
+        },
+        {
+          "from": 280000,
+          "to": 300000,
+          "count": 23
+        },
+        {
+          "from": 300000,
+          "to": 320000,
+          "count": 27
+        },
+        {
+          "from": 320000,
+          "to": 340000,
+          "count": 25
+        },
+        {
+          "from": 340000,
+          "to": 360000,
+          "count": 19
+        },
+        {
+          "from": 360000,
+          "to": 380000,
+          "count": 24
+        },
+        {
+          "from": 380000,
+          "to": 400000,
+          "count": 16
+        }
+      ],
+      "beyondLimit": 302
+    }
+  },
+  "futureCutoff": "2026-12-18",
+  "futureDatedEvents": 8,
+  "splits": [
+    {
+      "name": "train",
+      "label": "Training",
+      "from": 2001,
+      "to": 2020,
+      "eventsBeforeExclusion": 6476,
+      "events": 6476,
+      "anomalyShare": 0.081
+    },
+    {
+      "name": "validation",
+      "label": "Validation",
+      "from": 2021,
+      "to": 2022,
+      "eventsBeforeExclusion": 953,
+      "events": 953,
+      "anomalyShare": 0.167
+    },
+    {
+      "name": "test",
+      "label": "Test",
+      "from": 2023,
+      "to": 2026,
+      "eventsBeforeExclusion": 1848,
+      "events": 1840,
+      "anomalyShare": 0.255
+    }
+  ],
+  "byYear": [
+    {
+      "year": 2001,
+      "events": 247,
+      "totalHa": 8493480,
+      "medianHa": 5698.1,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2002,
+      "events": 316,
+      "totalHa": 8779054,
+      "medianHa": 6699.6,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2003,
+      "events": 309,
+      "totalHa": 38942654,
+      "medianHa": 12087.1,
+      "anomalyShare": 0.269
+    },
+    {
+      "year": 2004,
+      "events": 206,
+      "totalHa": 8114155,
+      "medianHa": 7190.45,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2005,
+      "events": 272,
+      "totalHa": 8358418,
+      "medianHa": 6376.9,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2006,
+      "events": 319,
+      "totalHa": 9132063,
+      "medianHa": 6171.6,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2007,
+      "events": 233,
+      "totalHa": 7738067,
+      "medianHa": 6700.9,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2008,
+      "events": 210,
+      "totalHa": 5333224,
+      "medianHa": 6305.7,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2009,
+      "events": 428,
+      "totalHa": 73803084,
+      "medianHa": 8271.6,
+      "anomalyShare": 0.187
+    },
+    {
+      "year": 2010,
+      "events": 308,
+      "totalHa": 12068352,
+      "medianHa": 5800.9,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2011,
+      "events": 264,
+      "totalHa": 11843483,
+      "medianHa": 6602.95,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2012,
+      "events": 251,
+      "totalHa": 17646185,
+      "medianHa": 7230.7,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2013,
+      "events": 456,
+      "totalHa": 22053383,
+      "medianHa": 5432.6,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2014,
+      "events": 386,
+      "totalHa": 19190701,
+      "medianHa": 7044.8,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2015,
+      "events": 274,
+      "totalHa": 21582642,
+      "medianHa": 10356.65,
+      "anomalyShare": 0.153
+    },
+    {
+      "year": 2016,
+      "events": 335,
+      "totalHa": 14750497,
+      "medianHa": 6214.9,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2017,
+      "events": 409,
+      "totalHa": 16828437,
+      "medianHa": 4440.3,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2018,
+      "events": 378,
+      "totalHa": 15377738,
+      "medianHa": 5313.35,
+      "anomalyShare": 0
+    },
+    {
+      "year": 2019,
+      "events": 346,
+      "totalHa": 143861487,
+      "medianHa": 13507.3,
+      "anomalyShare": 0.306
+    },
+    {
+      "year": 2020,
+      "events": 529,
+      "totalHa": 123792223,
+      "medianHa": 13514.8,
+      "anomalyShare": 0.403
+    },
+    {
+      "year": 2021,
+      "events": 590,
+      "totalHa": 38050446,
+      "medianHa": 11360.8,
+      "anomalyShare": 0.256
+    },
+    {
+      "year": 2022,
+      "events": 363,
+      "totalHa": 17219062,
+      "medianHa": 6290.7,
+      "anomalyShare": 0.022
+    },
+    {
+      "year": 2023,
+      "events": 324,
+      "totalHa": 32582595,
+      "medianHa": 7750.5,
+      "anomalyShare": 0.219
+    },
+    {
+      "year": 2024,
+      "events": 490,
+      "totalHa": 48132776,
+      "medianHa": 8523,
+      "anomalyShare": 0.19
+    },
+    {
+      "year": 2025,
+      "events": 672,
+      "totalHa": 96553395,
+      "medianHa": 13048.4,
+      "anomalyShare": 0.455
+    },
+    {
+      "year": 2026,
+      "events": 362,
+      "totalHa": 25689533,
+      "medianHa": 7116.3,
+      "anomalyShare": 0
+    }
+  ],
+  "byMonth": [
+    {
+      "month": 1,
+      "events": 346,
+      "medianHa": 9103.05
+    },
+    {
+      "month": 2,
+      "events": 370,
+      "medianHa": 11497.15
+    },
+    {
+      "month": 3,
+      "events": 361,
+      "medianHa": 7017
+    },
+    {
+      "month": 4,
+      "events": 243,
+      "medianHa": 6160.3
+    },
+    {
+      "month": 5,
+      "events": 334,
+      "medianHa": 6739.55
+    },
+    {
+      "month": 6,
+      "events": 548,
+      "medianHa": 9251.55
+    },
+    {
+      "month": 7,
+      "events": 1731,
+      "medianHa": 8601.4
+    },
+    {
+      "month": 8,
+      "events": 1996,
+      "medianHa": 7834
+    },
+    {
+      "month": 9,
+      "events": 1727,
+      "medianHa": 6833.6
+    },
+    {
+      "month": 10,
+      "events": 807,
+      "medianHa": 6150.7
+    },
+    {
+      "month": 11,
+      "events": 436,
+      "medianHa": 10674.45
+    },
+    {
+      "month": 12,
+      "events": 378,
+      "medianHa": 12347.35
+    }
+  ],
+  "regions": [
+    {
+      "id": "ca_ab",
+      "name": "Alberta",
+      "country": "Canada",
+      "continent": "North America",
+      "climateZone": "Continental",
+      "vegetationType": "Boreal Forest",
+      "latitude": 54.08,
+      "longitude": -115.19,
+      "events": 211,
+      "fireSeasonMonths": [
+        6,
+        7,
+        8
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        82,
+        60,
+        69,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 1096.1,
+        "p25": 4105.3,
+        "median": 12657.7,
+        "p75": 62148.8,
+        "p90": 160993.9
+      }
+    },
+    {
+      "id": "bra_am",
+      "name": "Amazonas",
+      "country": "Brazil",
+      "continent": "South America",
+      "climateZone": "Tropical",
+      "vegetationType": "Rainforest",
+      "latitude": -4.89,
+      "longitude": -64.949,
+      "events": 210,
+      "fireSeasonMonths": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        46,
+        59,
+        57,
+        48,
+        0
+      ],
+      "burnArea": {
+        "p10": 1001,
+        "p25": 3443.23,
+        "median": 11086.85,
+        "p75": 41526.2,
+        "p90": 149858.52
+      }
+    },
+    {
+      "id": "tur_ana",
+      "name": "Anatolia Coast",
+      "country": "Turkey",
+      "continent": "Europe/Asia",
+      "climateZone": "Mediterranean",
+      "vegetationType": "Pine Forest",
+      "latitude": 37.097,
+      "longitude": 29.933,
+      "events": 203,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        72,
+        68,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 613.68,
+        "p25": 1928.45,
+        "median": 7034.2,
+        "p75": 29059.6,
+        "p90": 102782.1
+      }
+    },
+    {
+      "id": "esp_and",
+      "name": "Andalusia",
+      "country": "Spain",
+      "continent": "Europe",
+      "climateZone": "Mediterranean",
+      "vegetationType": "Scrubland",
+      "latitude": 37.453,
+      "longitude": -4.784,
+      "events": 242,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        80,
+        79,
+        83,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 391.31,
+        "p25": 1720.8,
+        "median": 6237.25,
+        "p75": 23228.03,
+        "p90": 64512.99
+      }
+    },
+    {
+      "id": "grc_att",
+      "name": "Attica",
+      "country": "Greece",
+      "continent": "Europe",
+      "climateZone": "Mediterranean",
+      "vegetationType": "Maquis/Pine",
+      "latitude": 37.897,
+      "longitude": 23.055,
+      "events": 278,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        94,
+        104,
+        80,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 571.87,
+        "p25": 2172.35,
+        "median": 8400.65,
+        "p75": 30291.73,
+        "p90": 141149.85
+      }
+    },
+    {
+      "id": "bol_beni",
+      "name": "Beni",
+      "country": "Bolivia",
+      "continent": "South America",
+      "climateZone": "Tropical",
+      "vegetationType": "Savanna/Forest",
+      "latitude": -14.068,
+      "longitude": -64.842,
+      "events": 227,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        69,
+        53,
+        48,
+        57,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 465.22,
+        "p25": 1404.65,
+        "median": 4789.5,
+        "p75": 20925.9,
+        "p90": 69417.9
+      }
+    },
+    {
+      "id": "ca_bc",
+      "name": "British Columbia",
+      "country": "Canada",
+      "continent": "North America",
+      "climateZone": "Temperate",
+      "vegetationType": "Boreal Forest",
+      "latitude": 53.033,
+      "longitude": -125.185,
+      "events": 207,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        74,
+        69,
+        64,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 867.72,
+        "p25": 2167.15,
+        "median": 8490.3,
+        "p75": 37857.75,
+        "p90": 106767.5
+      }
+    },
+    {
+      "id": "ita_cal",
+      "name": "Calabria",
+      "country": "Italy",
+      "continent": "Europe",
+      "climateZone": "Mediterranean",
+      "vegetationType": "Scrubland/Forest",
+      "latitude": 38.498,
+      "longitude": 16.127,
+      "events": 216,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        73,
+        70,
+        73,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 722.55,
+        "p25": 2205.85,
+        "median": 5658.3,
+        "p75": 19124.6,
+        "p90": 75412.95
+      }
+    },
+    {
+      "id": "us_ca",
+      "name": "California",
+      "country": "USA",
+      "continent": "North America",
+      "climateZone": "Mediterranean",
+      "vegetationType": "Chaparral/Forest",
+      "latitude": 37.059,
+      "longitude": -119.124,
+      "events": 296,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        59,
+        50,
+        62,
+        61,
+        64,
+        0
+      ],
+      "burnArea": {
+        "p10": 935.25,
+        "p25": 3488.3,
+        "median": 11157.65,
+        "p75": 49518.15,
+        "p90": 172032.1
+      }
+    },
+    {
+      "id": "ang_cen",
+      "name": "Central Angola",
+      "country": "Angola",
+      "continent": "Africa",
+      "climateZone": "Tropical",
+      "vegetationType": "Savanna",
+      "latitude": -12.096,
+      "longitude": 18.122,
+      "events": 212,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        52,
+        50,
+        55,
+        55,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 296.56,
+        "p25": 1346.75,
+        "median": 5702.3,
+        "p75": 16998.03,
+        "p90": 49796.67
+      }
+    },
+    {
+      "id": "prt_cen",
+      "name": "Central Portugal",
+      "country": "Portugal",
+      "continent": "Europe",
+      "climateZone": "Mediterranean",
+      "vegetationType": "Eucalyptus/Pine",
+      "latitude": 39.451,
+      "longitude": -7.917,
+      "events": 260,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        79,
+        97,
+        84,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 504.19,
+        "p25": 1783.38,
+        "median": 6982.4,
+        "p75": 26539.38,
+        "p90": 101789.31
+      }
+    },
+    {
+      "id": "zam_lus",
+      "name": "Central Zambia",
+      "country": "Zambia",
+      "continent": "Africa",
+      "climateZone": "Tropical",
+      "vegetationType": "Miombo Woodland",
+      "latitude": -14.193,
+      "longitude": 26.728,
+      "events": 171,
+      "fireSeasonMonths": [
+        8,
+        9,
+        10
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        52,
+        69,
+        50,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 585.1,
+        "p25": 1666.85,
+        "median": 5309.7,
+        "p75": 17145.4,
+        "p90": 92896.1
+      }
+    },
+    {
+      "id": "ind_chh",
+      "name": "Chhattisgarh",
+      "country": "India",
+      "continent": "Asia",
+      "climateZone": "Tropical",
+      "vegetationType": "Sal Forest",
+      "latitude": 20.803,
+      "longitude": 81.952,
+      "events": 174,
+      "fireSeasonMonths": [
+        3,
+        4,
+        5
+      ],
+      "monthCounts": [
+        0,
+        0,
+        56,
+        56,
+        62,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 478.51,
+        "p25": 1556.6,
+        "median": 6209,
+        "p75": 23991.33,
+        "p90": 63098.17
+      }
+    },
+    {
+      "id": "us_co",
+      "name": "Colorado",
+      "country": "USA",
+      "continent": "North America",
+      "climateZone": "Continental/Alpine",
+      "vegetationType": "Mixed Forest",
+      "latitude": 39.087,
+      "longitude": -105.076,
+      "events": 241,
+      "fireSeasonMonths": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        57,
+        65,
+        63,
+        56,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 812.2,
+        "p25": 2516.8,
+        "median": 11709.2,
+        "p75": 49529.1,
+        "p90": 128796.3
+      }
+    },
+    {
+      "id": "eth_rift",
+      "name": "Ethiopian Rift",
+      "country": "Ethiopia",
+      "continent": "Africa",
+      "climateZone": "Tropical Highland",
+      "vegetationType": "Grassland/Forest",
+      "latitude": 7.96,
+      "longitude": 38.353,
+      "events": 172,
+      "fireSeasonMonths": [
+        1,
+        2,
+        3,
+        12
+      ],
+      "monthCounts": [
+        52,
+        45,
+        47,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        28
+      ],
+      "burnArea": {
+        "p10": 345.29,
+        "p25": 1090.38,
+        "median": 3990.3,
+        "p75": 12317.38,
+        "p90": 36146.68
+      }
+    },
+    {
+      "id": "us_fl",
+      "name": "Florida",
+      "country": "USA",
+      "continent": "North America",
+      "climateZone": "Subtropical",
+      "vegetationType": "Pine/Palmetto",
+      "latitude": 28.216,
+      "longitude": -81.973,
+      "events": 194,
+      "fireSeasonMonths": [
+        3,
+        4,
+        5
+      ],
+      "monthCounts": [
+        0,
+        0,
+        50,
+        70,
+        74,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 935.16,
+        "p25": 3222.15,
+        "median": 10684.3,
+        "p75": 38837,
+        "p90": 116271.96
+      }
+    },
+    {
+      "id": "sib_irkut",
+      "name": "Irkutsk",
+      "country": "Russia",
+      "continent": "Asia",
+      "climateZone": "Continental",
+      "vegetationType": "Taiga",
+      "latitude": 54.083,
+      "longitude": 103.745,
+      "events": 201,
+      "fireSeasonMonths": [
+        6,
+        7,
+        8
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        53,
+        73,
+        75,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 1006.4,
+        "p25": 3139,
+        "median": 11802.1,
+        "p75": 43891.6,
+        "p90": 117140.8
+      }
+    },
+    {
+      "id": "idn_kal",
+      "name": "Kalimantan",
+      "country": "Indonesia",
+      "continent": "Asia",
+      "climateZone": "Tropical",
+      "vegetationType": "Peat/Rainforest",
+      "latitude": 0.813,
+      "longitude": 113.813,
+      "events": 249,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        62,
+        65,
+        65,
+        57,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 397.06,
+        "p25": 1169.9,
+        "median": 5253.1,
+        "p75": 22516.8,
+        "p90": 68108.44
+      }
+    },
+    {
+      "id": "drc_kat",
+      "name": "Katanga",
+      "country": "DRC",
+      "continent": "Africa",
+      "climateZone": "Tropical",
+      "vegetationType": "Savanna/Woodland",
+      "latitude": -10.106,
+      "longitude": 25.9,
+      "events": 183,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        63,
+        60,
+        60,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 406.62,
+        "p25": 1545.4,
+        "median": 5513.7,
+        "p75": 19365.35,
+        "p90": 56764.76
+      }
+    },
+    {
+      "id": "sib_kras",
+      "name": "Krasnoyarsk",
+      "country": "Russia",
+      "continent": "Asia",
+      "climateZone": "Boreal",
+      "vegetationType": "Taiga",
+      "latitude": 59.783,
+      "longitude": 96.101,
+      "events": 192,
+      "fireSeasonMonths": [
+        6,
+        7,
+        8
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        65,
+        60,
+        67,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 601.13,
+        "p25": 1694.95,
+        "median": 8615.55,
+        "p75": 39491.3,
+        "p90": 157328.79
+      }
+    },
+    {
+      "id": "rsa_kzn",
+      "name": "KwaZulu-Natal",
+      "country": "South Africa",
+      "continent": "Africa",
+      "climateZone": "Subtropical",
+      "vegetationType": "Grassland/Fynbos",
+      "latitude": -28.821,
+      "longitude": 30.165,
+      "events": 204,
+      "fireSeasonMonths": [
+        1,
+        2,
+        11,
+        12
+      ],
+      "monthCounts": [
+        49,
+        39,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        55,
+        61
+      ],
+      "burnArea": {
+        "p10": 358.97,
+        "p25": 1025.8,
+        "median": 3434.8,
+        "p75": 12221.38,
+        "p90": 37056.56
+      }
+    },
+    {
+      "id": "bra_mt",
+      "name": "Mato Grosso",
+      "country": "Brazil",
+      "continent": "South America",
+      "climateZone": "Tropical/Cerrado",
+      "vegetationType": "Cerrado Savanna",
+      "latitude": -11.99,
+      "longitude": -56.292,
+      "events": 215,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        57,
+        55,
+        53,
+        50,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 581.38,
+        "p25": 1974.95,
+        "median": 8300,
+        "p75": 31686.5,
+        "p90": 116670.24
+      }
+    },
+    {
+      "id": "col_meta",
+      "name": "Meta",
+      "country": "Colombia",
+      "continent": "South America",
+      "climateZone": "Tropical",
+      "vegetationType": "Llanos Savanna",
+      "latitude": 3.514,
+      "longitude": -72.743,
+      "events": 195,
+      "fireSeasonMonths": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        36,
+        32,
+        28,
+        0,
+        0,
+        0,
+        36,
+        34,
+        29,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 449.02,
+        "p25": 1565.4,
+        "median": 6308.5,
+        "p75": 23473.1,
+        "p90": 86814.58
+      }
+    },
+    {
+      "id": "us_nm",
+      "name": "New Mexico",
+      "country": "USA",
+      "continent": "North America",
+      "climateZone": "Arid/Semi-arid",
+      "vegetationType": "Pinyon-Juniper",
+      "latitude": 34.398,
+      "longitude": -106.026,
+      "events": 267,
+      "fireSeasonMonths": [
+        5,
+        6,
+        7
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        95,
+        85,
+        87,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 538.9,
+        "p25": 2238.25,
+        "median": 7002.7,
+        "p75": 40500.1,
+        "p90": 143615.22
+      }
+    },
+    {
+      "id": "aus_nsw",
+      "name": "New South Wales",
+      "country": "Australia",
+      "continent": "Oceania",
+      "climateZone": "Mediterranean/Temperate",
+      "vegetationType": "Eucalyptus Forest",
+      "latitude": -32.033,
+      "longitude": 146.846,
+      "events": 299,
+      "fireSeasonMonths": [
+        1,
+        2,
+        11,
+        12
+      ],
+      "monthCounts": [
+        71,
+        82,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        90,
+        56
+      ],
+      "burnArea": {
+        "p10": 1586.94,
+        "p25": 7298.6,
+        "median": 31012.8,
+        "p75": 106000.75,
+        "p90": 447276.36
+      }
+    },
+    {
+      "id": "alg_nor",
+      "name": "Northern Algeria",
+      "country": "Algeria",
+      "continent": "Africa",
+      "climateZone": "Mediterranean",
+      "vegetationType": "Maquis/Cedar",
+      "latitude": 35.947,
+      "longitude": 3.915,
+      "events": 232,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        67,
+        76,
+        89,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 422.03,
+        "p25": 1086.25,
+        "median": 4380.8,
+        "p75": 19525.75,
+        "p90": 49477.62
+      }
+    },
+    {
+      "id": "ind_od",
+      "name": "Odisha",
+      "country": "India",
+      "continent": "Asia",
+      "climateZone": "Tropical",
+      "vegetationType": "Dry Deciduous",
+      "latitude": 20.529,
+      "longitude": 85.07,
+      "events": 167,
+      "fireSeasonMonths": [
+        3,
+        4,
+        5
+      ],
+      "monthCounts": [
+        0,
+        0,
+        56,
+        55,
+        56,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 374.18,
+        "p25": 1473.4,
+        "median": 4205.1,
+        "p75": 18004.95,
+        "p90": 83825.18
+      }
+    },
+    {
+      "id": "us_or",
+      "name": "Oregon",
+      "country": "USA",
+      "continent": "North America",
+      "climateZone": "Temperate",
+      "vegetationType": "Conifer Forest",
+      "latitude": 43.915,
+      "longitude": -121.262,
+      "events": 219,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        77,
+        72,
+        70,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 1322.32,
+        "p25": 3629.55,
+        "median": 15354.8,
+        "p75": 60669.45,
+        "p90": 261309.12
+      }
+    },
+    {
+      "id": "nam_osh",
+      "name": "Oshikoto",
+      "country": "Namibia",
+      "continent": "Africa",
+      "climateZone": "Arid/Subtropical",
+      "vegetationType": "Savanna",
+      "latitude": -18.121,
+      "longitude": 17.163,
+      "events": 176,
+      "fireSeasonMonths": [
+        10,
+        11,
+        12
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        60,
+        48,
+        68
+      ],
+      "burnArea": {
+        "p10": 356.6,
+        "p25": 1122.68,
+        "median": 4702.35,
+        "p75": 16597.83,
+        "p90": 50023
+      }
+    },
+    {
+      "id": "bra_pa",
+      "name": "Para",
+      "country": "Brazil",
+      "continent": "South America",
+      "climateZone": "Tropical",
+      "vegetationType": "Rainforest",
+      "latitude": -4.277,
+      "longitude": -52.171,
+      "events": 229,
+      "fireSeasonMonths": [
+        8,
+        9,
+        10
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        81,
+        78,
+        70,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 828.28,
+        "p25": 3122.3,
+        "median": 12098.3,
+        "p75": 41361.1,
+        "p90": 141218.28
+      }
+    },
+    {
+      "id": "fra_paca",
+      "name": "Provence",
+      "country": "France",
+      "continent": "Europe",
+      "climateZone": "Mediterranean",
+      "vegetationType": "Garrigue/Forest",
+      "latitude": 43.394,
+      "longitude": 5.608,
+      "events": 205,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        60,
+        76,
+        69,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 483.2,
+        "p25": 1652.4,
+        "median": 6274.2,
+        "p75": 24317.8,
+        "p90": 83655.78
+      }
+    },
+    {
+      "id": "ca_qc",
+      "name": "Quebec",
+      "country": "Canada",
+      "continent": "North America",
+      "climateZone": "Continental",
+      "vegetationType": "Boreal Forest",
+      "latitude": 52.262,
+      "longitude": -71.978,
+      "events": 203,
+      "fireSeasonMonths": [
+        6,
+        7,
+        8
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        58,
+        84,
+        61,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 1003.54,
+        "p25": 2563.7,
+        "median": 11657.2,
+        "p75": 47298.9,
+        "p90": 173724.06
+      }
+    },
+    {
+      "id": "aus_qld",
+      "name": "Queensland",
+      "country": "Australia",
+      "continent": "Oceania",
+      "climateZone": "Tropical/Subtropical",
+      "vegetationType": "Savanna",
+      "latitude": -22.112,
+      "longitude": 144.069,
+      "events": 246,
+      "fireSeasonMonths": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        50,
+        53,
+        73,
+        70,
+        0
+      ],
+      "burnArea": {
+        "p10": 572.35,
+        "p25": 1860.38,
+        "median": 9654.2,
+        "p75": 37533.1,
+        "p90": 172004.25
+      }
+    },
+    {
+      "id": "mar_rif",
+      "name": "Rif Mountains",
+      "country": "Morocco",
+      "continent": "Africa",
+      "climateZone": "Mediterranean",
+      "vegetationType": "Cedar/Oak Forest",
+      "latitude": 34.976,
+      "longitude": -4.434,
+      "events": 203,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        69,
+        63,
+        71,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 528.62,
+        "p25": 1529.45,
+        "median": 4903.5,
+        "p75": 20310.15,
+        "p90": 61986.38
+      }
+    },
+    {
+      "id": "idn_sum",
+      "name": "Sumatra",
+      "country": "Indonesia",
+      "continent": "Asia",
+      "climateZone": "Tropical",
+      "vegetationType": "Peat/Rainforest",
+      "latitude": -0.066,
+      "longitude": 101.836,
+      "events": 256,
+      "fireSeasonMonths": [
+        8,
+        9,
+        10
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        92,
+        75,
+        89,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 599.15,
+        "p25": 2307.8,
+        "median": 8840.3,
+        "p75": 30550.25,
+        "p90": 130656.45
+      }
+    },
+    {
+      "id": "tza_tab",
+      "name": "Tabora",
+      "country": "Tanzania",
+      "continent": "Africa",
+      "climateZone": "Tropical",
+      "vegetationType": "Miombo Woodland",
+      "latitude": -5.097,
+      "longitude": 32.845,
+      "events": 188,
+      "fireSeasonMonths": [
+        8,
+        9,
+        10
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        57,
+        70,
+        61,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 400.29,
+        "p25": 1422.3,
+        "median": 4270.25,
+        "p75": 18523.25,
+        "p90": 46233.61
+      }
+    },
+    {
+      "id": "us_tx",
+      "name": "Texas",
+      "country": "USA",
+      "continent": "North America",
+      "climateZone": "Subtropical/Arid",
+      "vegetationType": "Grassland",
+      "latitude": 31.03,
+      "longitude": -98.85,
+      "events": 235,
+      "fireSeasonMonths": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "monthCounts": [
+        0,
+        0,
+        59,
+        62,
+        47,
+        67,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 547.22,
+        "p25": 1411.6,
+        "median": 5671.5,
+        "p75": 21438.8,
+        "p90": 67209.74
+      }
+    },
+    {
+      "id": "aus_vic",
+      "name": "Victoria",
+      "country": "Australia",
+      "continent": "Oceania",
+      "climateZone": "Temperate",
+      "vegetationType": "Eucalyptus Forest",
+      "latitude": -36.875,
+      "longitude": 144.305,
+      "events": 282,
+      "fireSeasonMonths": [
+        1,
+        2,
+        12
+      ],
+      "monthCounts": [
+        79,
+        101,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        102
+      ],
+      "burnArea": {
+        "p10": 1869.97,
+        "p25": 6112.5,
+        "median": 25248.7,
+        "p75": 101849.88,
+        "p90": 392187.9
+      }
+    },
+    {
+      "id": "us_wa",
+      "name": "Washington",
+      "country": "USA",
+      "continent": "North America",
+      "climateZone": "Temperate",
+      "vegetationType": "Conifer Forest",
+      "latitude": 47.307,
+      "longitude": -120.156,
+      "events": 214,
+      "fireSeasonMonths": [
+        7,
+        8,
+        9
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        71,
+        66,
+        77,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 854.85,
+        "p25": 3552.98,
+        "median": 14584.7,
+        "p75": 62050.13,
+        "p90": 212091.31
+      }
+    },
+    {
+      "id": "aus_wa",
+      "name": "Western Australia",
+      "country": "Australia",
+      "continent": "Oceania",
+      "climateZone": "Arid/Mediterranean",
+      "vegetationType": "Shrubland",
+      "latitude": -27.748,
+      "longitude": 122.102,
+      "events": 258,
+      "fireSeasonMonths": [
+        1,
+        2,
+        3,
+        12
+      ],
+      "monthCounts": [
+        59,
+        71,
+        65,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        63
+      ],
+      "burnArea": {
+        "p10": 622.23,
+        "p25": 2371.68,
+        "median": 9682.3,
+        "p75": 36344.25,
+        "p90": 150107.91
+      }
+    },
+    {
+      "id": "sib_yak",
+      "name": "Yakutia",
+      "country": "Russia",
+      "continent": "Asia",
+      "climateZone": "Subarctic",
+      "vegetationType": "Taiga/Tundra",
+      "latitude": 63.181,
+      "longitude": 129.829,
+      "events": 250,
+      "fireSeasonMonths": [
+        6,
+        7,
+        8
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        81,
+        97,
+        72,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burnArea": {
+        "p10": 1125,
+        "p25": 3248.2,
+        "median": 9957.05,
+        "p75": 39244.27,
+        "p90": 123291.76
+      }
+    },
+    {
+      "id": "moz_zam",
+      "name": "Zambezi Valley",
+      "country": "Mozambique",
+      "continent": "Africa",
+      "climateZone": "Tropical/Subtropical",
+      "vegetationType": "Miombo Woodland",
+      "latitude": -17.155,
+      "longitude": 34.069,
+      "events": 195,
+      "fireSeasonMonths": [
+        9,
+        10,
+        11
+      ],
+      "monthCounts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        67,
+        67,
+        61,
+        0
+      ],
+      "burnArea": {
+        "p10": 462.98,
+        "p25": 1476.6,
+        "median": 4403.3,
+        "p75": 21960.95,
+        "p90": 73358.32
+      }
+    }
+  ]
+}

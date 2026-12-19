@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local AI tooling, not part of the app:
+    ".gemini/**",
+    ".impeccable/**",
   ]),
 ]);
 

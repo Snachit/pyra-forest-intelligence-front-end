@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PYRA — Forest Intelligence · dashboard
 
-## Getting Started
+The web interface for PYRA, an academic machine-learning project that estimates **how large a wildfire could grow if one starts**, using only information known before ignition (place, time of year, climate zone, vegetation).
 
-First, run the development server:
+> PYRA does not predict whether a fire will start: the dataset contains only fires. The dataset is very likely synthetic (see the backend's `reports/dataset_provenance.md`), so results demonstrate a method, not real-world skill.
+
+## What is real and what is pending
+
+| On screen | Source |
+|---|---|
+| Counts, distributions, seasons, splits, region profiles | **Real**: computed from `wildfire_events.csv` by `scripts/build-dataset-stats.mjs` |
+| Feature policy, provenance evidence | **Real**: copied from the backend audit reports into `src/data/audit.ts` |
+| Estimates | **Baseline** (the region's historical median and interquartile range) until the API is connected, then **live model** |
+| Model metrics, honesty experiment | **Pending** until `GET /model/info` answers |
+
+Every value that depends on the model carries a status chip: *Real data*, *Baseline*, *Model pending* or *Live model*.
+
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Everything works offline: fonts are self-hosted and the globe's land dots are precomputed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Connect the backend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+cp .env.example .env.local
+# set NEXT_PUBLIC_PYRA_API_URL=http://localhost:8000, then restart `npm run dev`
+```
 
-## Learn More
+The contract the dashboard expects is in `src/lib/api/contract.ts`:
 
-To learn more about Next.js, take a look at the following resources:
+- `GET /health` → `{ status: "ok", model_loaded: true }`
+- `GET /model/info` → the model card (features, split, validation metrics, data SHA-256)
+- `POST /predict` with `{ date, latitude, longitude, continent, climate_zone, vegetation_type }` → `{ estimated_median_ha, interval_ha?, disclaimer }`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+If the API is missing or fails, the estimator falls back to the baseline and the sidebar shows the API status. The UI never computes ML itself; it only calls `src/lib/api/client.ts`. The API must allow this origin through CORS.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Regenerate the data
 
-## Deploy on Vercel
+```bash
+npm run data:stats     # re-reads the CSV (override the path with PYRA_DATA_PATH)
+npm run data:globe     # rebuilds the dotted landmass from Natural Earth 1:110m
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`data:stats` defaults to `../PYRA — Forest Intelligence Backend/Data/wildfire_events.csv`, resolved from the script's location, and prints the CSV's SHA-256 so you can check it matches the model card.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Structure
+
+```
+src/app/                  routes: / and /dashboard/{,seasons,audit,estimator,model}
+src/components/globe/     3D globe (react-three-fiber), client-only
+src/components/charts/    dependency-free charts
+src/components/hud/       panels, status chips, icons
+src/components/dashboard/ interactive dashboard pieces
+src/lib/api/              API contract, client, baseline fallback
+src/lib/stats.ts          typed access to the generated statistics
+src/data/                 generated JSON + audit content
+scripts/                  data generation (Node, no runtime dependencies)
+```
