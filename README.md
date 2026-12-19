@@ -24,6 +24,22 @@ npm run dev            # http://localhost:3000
 
 Everything works offline: fonts are self-hosted and the globe's land dots are precomputed.
 
+## Run with Docker
+
+```bash
+docker compose up --build -d      # http://localhost:3000
+docker compose down               # stop and remove the container
+```
+
+Or without Compose:
+
+```bash
+docker build -t pyra-dashboard .
+docker run --rm -p 3000:3000 pyra-dashboard
+```
+
+The image uses Next's `standalone` output (a minimal Node server, about 310 MB on `node:24-alpine`), runs as the unprivileged `node` user and has a health check. Rebuild it after changing the code. To point it at the backend, pass the URL at build time, because `NEXT_PUBLIC_*` values are inlined into the browser bundle: `PYRA_API_URL=http://localhost:8000 docker compose up --build -d`.
+
 ## Connect the backend
 
 ```bash

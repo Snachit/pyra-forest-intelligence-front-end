@@ -1,0 +1,23 @@
+# Rebuilt inside the image
+node_modules
+.next
+out
+build
+*.tsbuildinfo
+
+# Not part of the app
+.git
+.gemini
+.impeccable
+.vscode
+.DS_Store
+npm-debug.log*
+
+# Secrets and local settings never go into an image
+.env*
+!.env.example
+
+# Docker files themselves
+Dockerfile
+.dockerignore
+compose.yaml
