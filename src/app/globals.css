@@ -527,35 +527,142 @@ select {
    ========================================================================= */
 
 .hero {
-  /* The canvas is larger than the planet so the atmospheric rim never touches its edge. */
-  --globe: min(175vh, 155vw);
+  --globe: min(72vh, 46vw, 760px);
   position: relative;
   min-height: 100svh;
   overflow: hidden;
   isolation: isolate;
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(24px, 4vw, 72px);
   padding: 0 var(--pad);
 }
-/* The planet rises from the lower right, like a horizon seen from orbit. */
-.hero-globe {
-  position: absolute;
-  z-index: 0;
-  width: var(--globe);
-  height: var(--globe);
-  right: calc(var(--globe) * -0.34);
-  bottom: calc(var(--globe) * -0.47);
-}
-.hero-veil {
+/* A faint forest glow behind the planet. */
+.hero::before {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(5, 9, 7, 0.92) 0%, rgba(5, 9, 7, 0.7) 34%, rgba(5, 9, 7, 0) 62%),
-    linear-gradient(180deg, rgba(5, 9, 7, 0.7) 0%, transparent 22%);
+  background: radial-gradient(42% 58% at 74% 52%, rgba(47, 191, 113, 0.1), transparent 70%);
+}
+.hero-stage {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding: 8px 0 28px;
+}
+.hero-globe {
+  position: relative;
+  width: var(--globe);
+  height: var(--globe);
+}
+.hero-facts {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+  padding: 0 0 32px;
+  color: var(--haze);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* month bar (src/components/landing/season-scrubber.tsx) */
+.season {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 520px);
+}
+.season-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  width: 100%;
+}
+.season-play {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--frost);
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.season-play:hover {
+  border-color: var(--canopy);
+}
+.season-months {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+}
+.season-months button {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 6px;
+  height: 52px;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--dim);
+  cursor: pointer;
+}
+.season-months i {
+  width: 100%;
+  max-width: 22px;
+  height: calc(var(--h) * 28px);
+  min-height: 3px;
+  border-radius: 2px;
+  background: var(--line-strong);
+  transition: background 0.35s ease;
+}
+.season-months b {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+}
+.season-months button:hover i {
+  background: var(--moss);
+}
+.season-months button:hover {
+  color: var(--frost);
+}
+.season-months button[aria-pressed="true"] {
+  color: var(--frost);
+}
+.season-months button[aria-pressed="true"] i {
+  background: var(--fire);
+  box-shadow: 0 0 12px rgba(255, 74, 43, 0.45);
+}
+.season-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 0;
+  color: var(--haze);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+}
+.season-caption strong {
+  color: var(--frost);
+  font-weight: 600;
 }
 .site-header {
+  grid-column: 1 / -1;
   position: relative;
   z-index: 2;
   display: flex;
@@ -580,10 +687,11 @@ select {
 .hero-copy {
   position: relative;
   z-index: 2;
+  grid-column: 1;
+  grid-row: 2;
   align-self: center;
-  max-width: 660px;
-  padding: 6vh 0 4vh;
-  pointer-events: none;
+  max-width: 640px;
+  padding: 4vh 0;
 }
 .hero-copy > * {
   pointer-events: auto;
@@ -608,34 +716,9 @@ select {
   gap: 12px;
   margin-top: 36px;
 }
-.hero-readout {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, max-content));
-  gap: clamp(24px, 5vw, 72px);
-  margin: 0;
-  padding: 24px 0 18px;
-  border-top: 1px solid var(--line);
-  max-width: 780px;
-  pointer-events: none;
-}
-.hero-readout dt {
-  font-size: 13px;
-  color: var(--haze);
-}
-.hero-readout dd {
-  margin: 4px 0 0;
-  font-family: var(--mono);
-  font-size: clamp(20px, 2.2vw, 28px);
-  color: var(--frost);
-  font-variant-numeric: tabular-nums;
-}
 .hero-hint {
-  position: relative;
-  z-index: 2;
-  padding-bottom: 24px;
-  font-size: 13px;
+  margin: 0;
+  font-size: 12.5px;
   color: var(--dim);
 }
 
@@ -3075,22 +3158,8 @@ select {
     flex-direction: column;
     gap: 8px;
   }
-  .hero {
-    --globe: 190vw;
-  }
-  .hero-globe {
-    right: calc(var(--globe) * -0.3);
-    bottom: calc(var(--globe) * -0.74);
-  }
-  .hero-veil {
-    background: linear-gradient(180deg, rgba(5, 9, 7, 0.9) 0%, rgba(5, 9, 7, 0.8) 62%, rgba(5, 9, 7, 0.15) 92%);
-  }
   .site-header nav {
     display: none;
-  }
-  .hero-readout {
-    grid-template-columns: 1fr 1fr;
-    gap: 18px 24px;
   }
   .verdict,
   .skew-side,
@@ -3157,5 +3226,37 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Hero stacks below 860 px: copy, then the globe and its month bar. */
+@media (max-width: 860px) {
+  .hero {
+    --globe: min(100%, 520px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+  }
+  .hero::before {
+    background: radial-gradient(70% 40% at 50% 64%, rgba(47, 191, 113, 0.1), transparent 70%);
+  }
+  .hero-copy {
+    padding: 2vh 0 0;
+  }
+  .hero-stage {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+  }
+  .hero-globe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    max-width: 520px;
+  }
+  .hero-facts {
+    grid-row: 4;
+    align-self: start;
+    justify-self: center;
+    text-align: center;
   }
 }

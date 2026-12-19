@@ -2,17 +2,17 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/hud/icon";
 import { StatusChip, Wordmark } from "@/components/hud/hud";
-import { HeroGlobe } from "@/components/landing/hero-globe";
+import { HeroSeason } from "@/components/landing/hero-season";
 import { CanopyFooter } from "@/components/landing/canopy-footer";
 import { LeakScanner } from "@/components/landing/leak-scanner";
 import { Reveal } from "@/components/landing/reveal";
 import { SkewPanel } from "@/components/landing/skew-panel";
 import { site } from "@/config/site";
 import { IgniteButton } from "@/components/hud/ignite-button";
-import { formatHa, formatInt } from "@/lib/format";
+import { formatInt } from "@/lib/format";
 import { stats } from "@/lib/stats";
 
-const { totals, target } = stats;
+const { totals } = stats;
 
 const pipeline = [
   { step: "Raw file", detail: `${formatInt(totals.events)} fires, ${totals.columns} columns, read-only`, state: "done" },
@@ -31,8 +31,6 @@ export default function Home() {
     <>
       <main className="landing" id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <HeroGlobe />
-          <div className="hero-veil" aria-hidden="true" />
           <header className="site-header">
             <Link href="/" className="wordmark-link" aria-label="PYRA home">
               <Wordmark withTagline />
@@ -58,27 +56,11 @@ export default function Home() {
             </div>
           </div>
 
-          <dl className="hero-readout">
-            <div>
-              <dt>Fires recorded</dt>
-              <dd>{formatInt(totals.events)}</dd>
-            </div>
-            <div>
-              <dt>Regions, {totals.countries} countries</dt>
-              <dd>{totals.regions}</dd>
-            </div>
-            <div>
-              <dt>Years covered</dt>
-              <dd>
-                {totals.firstYear}–{totals.lastYear}
-              </dd>
-            </div>
-            <div>
-              <dt>Median fire</dt>
-              <dd>{formatHa(target.median)}</dd>
-            </div>
-          </dl>
-          <p className="hero-hint">Drag the globe. Select a region to estimate a fire there.</p>
+          <HeroSeason />
+
+          <p className="hero-facts">
+            {formatInt(totals.events)} fires · {totals.regions} regions in {totals.countries} countries · {totals.firstYear}–{totals.lastYear}
+          </p>
         </section>
 
         <Reveal className="leak-section" aria-labelledby="leak-title">

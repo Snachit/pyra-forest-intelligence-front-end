@@ -6,6 +6,8 @@
  * - Land: ~4,200 precomputed dots (src/data/land-points.json), no textures, works offline.
  * - Regions: the 42 dataset regions, size = number of events, colour = median burned area (heat scale).
  * - One orchestrated moment: on load, regions ignite one after another, largest first.
+ * - Optional `intensity` (0–1 per region): markers rest as small forest-green dots
+ *   and heat up to fire as it rises, easing so a change rolls across the globe.
  * - Interaction: drag to rotate, hover for a label, click to select. Selecting turns the globe to the region.
  */
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
@@ -36,6 +38,10 @@ export type GlobeProps = {
   autoRotate?: boolean;
   /** Where the camera starts, as [lat, lon]. */
   initialView?: [number, number];
+  /** Activity per region id, 0–1. When set, it drives each marker's size and colour. */
+  intensity?: Record<string, number>;
+  /** Second line of the hover label; defaults to the country and median burned area. */
+  labelDetail?: (region: Region) => string;
   className?: string;
 };
 
@@ -118,16 +124,34 @@ type MarkerProps = {
   selected: boolean;
   hovered: boolean;
   reducedMotion: boolean;
+  intensity?: number;
   onHover: (id: string | null) => void;
   onSelect?: (id: string) => void;
 };
 
+const REST = new THREE.Color("#1d6b45");
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+/** Marker colour for an activity level: forest green at rest, fire when in season. */
+function activityColor(level: number): THREE.Color {
+  const [r, g, b] = heatRgb(Math.min(1, 0.15 + level * 0.85));
+  return REST.clone().lerp(new THREE.Color(`rgb(${r},${g},${b})`), smooth(0.12, 0.55, level));
+}
+
 const maxEvents = Math.max(...stats.regions.map((r) => r.events));
 
-function Marker({ region, order, selected, hovered, reducedMotion, onHover, onSelect }: MarkerProps) {
+function Marker({ region, order, selected, hovered, reducedMotion, intensity, onHover, onSelect }: MarkerProps) {
   const group = useRef<THREE.Group>(null);
   const halo = useRef<THREE.Mesh>(null);
   const born = useRef<number | null>(null);
+  const dot = useRef<THREE.MeshBasicMaterial>(null);
+  const ring = useRef<THREE.MeshBasicMaterial>(null);
+  const level = useRef(intensity ?? 0);
+  const activity = intensity === undefined ? null : intensity;
+  const target = useMemo(() => (activity === null ? null : activityColor(activity)), [activity]);
   const position = useMemo(() => latLonToVector(region.latitude, region.longitude, RADIUS * 1.004), [region]);
   const color = useMemo(() => {
     const [r, g, b] = heatRgb(heatT(region.burnArea.median, minRegionMedian, maxRegionMedian));
@@ -144,12 +168,22 @@ function Marker({ region, order, selected, hovered, reducedMotion, onHover, onSe
     const t = reducedMotion ? 1 : Math.min(1, Math.max(0, (clock.elapsedTime - born.current - delay) / 0.5));
     const ease = 1 - Math.pow(1 - t, 3);
     const emphasis = selected ? 1.35 : hovered ? 1.25 : 1;
-    group.current.scale.setScalar(Math.max(0.0001, ease * emphasis));
+    let grow = 1;
+    if (activity !== null && target) {
+      // Ease toward this month's activity; snap when motion is reduced.
+      const k = reducedMotion ? 1 : 0.06;
+      level.current += (activity - level.current) * k;
+      dot.current?.color.lerp(target, k);
+      ring.current?.color.lerp(target, k);
+      grow = 0.62 + level.current * 0.95;
+    }
+    group.current.scale.setScalar(Math.max(0.0001, ease * emphasis * grow));
     if (halo.current) {
       const pulse = selected && !reducedMotion ? 1 + ((clock.elapsedTime * 0.8) % 1) * 1.1 : 1.2;
       halo.current.scale.setScalar(pulse);
       const material = halo.current.material as THREE.MeshBasicMaterial;
-      material.opacity = selected ? (reducedMotion ? 0.5 : 0.65 * (1 - ((clock.elapsedTime * 0.8) % 1))) : hovered ? 0.35 : 0.14;
+      const rest = activity === null ? 0.14 : 0.06 + level.current * 0.42;
+      material.opacity = selected ? (reducedMotion ? 0.5 : 0.65 * (1 - ((clock.elapsedTime * 0.8) % 1))) : hovered ? 0.35 : rest;
     }
   });
 
@@ -171,11 +205,11 @@ function Marker({ region, order, selected, hovered, reducedMotion, onHover, onSe
         }}
       >
         <circleGeometry args={[size, 24]} />
-        <meshBasicMaterial color={color} toneMapped={false} />
+        <meshBasicMaterial ref={dot} color={target ?? color} toneMapped={false} />
       </mesh>
       <mesh ref={halo} position={[0, 0, -0.001]}>
         <ringGeometry args={[size * 1.25, size * 1.55, 32]} />
-        <meshBasicMaterial color={color} transparent opacity={0.14} toneMapped={false} depthWrite={false} />
+        <meshBasicMaterial ref={ring} color={target ?? color} transparent opacity={0.14} toneMapped={false} depthWrite={false} />
       </mesh>
       {selected && (
         <mesh position={[0, 0, 0.06]} rotation={[Math.PI / 2, 0, 0]}>
@@ -225,7 +259,17 @@ function CameraRig({ focus, distance, controls }: { focus: THREE.Vector3 | null;
 
 /* ---------- scene ---------- */
 
-export default function GlobeScene({ regions, selectedId = null, onSelect, distance = 4.2, autoRotate = true, initialView = [20, 10], className }: GlobeProps) {
+export default function GlobeScene({
+  regions,
+  selectedId = null,
+  onSelect,
+  distance = 4.2,
+  autoRotate = true,
+  initialView = [20, 10],
+  intensity,
+  labelDetail,
+  className,
+}: GlobeProps) {
   const reducedMotion = usePrefersReducedMotion();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [interacting, setInteracting] = useState(false);
@@ -271,6 +315,7 @@ export default function GlobeScene({ regions, selectedId = null, onSelect, dista
               selected={region.id === selectedId}
               hovered={region.id === hoveredId}
               reducedMotion={reducedMotion}
+              intensity={intensity?.[region.id]}
               onHover={setHoveredId}
               onSelect={onSelect}
             />
@@ -291,9 +336,7 @@ export default function GlobeScene({ regions, selectedId = null, onSelect, dista
         {labelled && (
           <div ref={label} className="globe-label" aria-hidden="true">
             <strong>{labelled.name}</strong>
-            <span>
-              {labelled.country}, median {formatHa(labelled.burnArea.median)}
-            </span>
+            <span>{labelDetail ? labelDetail(labelled) : `${labelled.country}, median ${formatHa(labelled.burnArea.median)}`}</span>
           </div>
         )}
       </div>
