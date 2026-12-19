@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T17:42:46.878Z",
+  "generatedAt": "2026-12-19T19:48:22.052Z",
   "source": {
     "file": "wildfire_events.csv",
     "sha256": "c2daba4a11ef61f6ce0ca8f729624cbf620b316ccfeee32b9dff3c3604b8222c",
@@ -322,8 +322,247 @@
         }
       ],
       "beyondLimit": 302
+    },
+    "rawFine": {
+      "binHa": 10000,
+      "limitHa": 330000,
+      "bins": [
+        {
+          "from": 0,
+          "to": 10000,
+          "count": 5069
+        },
+        {
+          "from": 10000,
+          "to": 20000,
+          "count": 1127
+        },
+        {
+          "from": 20000,
+          "to": 30000,
+          "count": 637
+        },
+        {
+          "from": 30000,
+          "to": 40000,
+          "count": 408
+        },
+        {
+          "from": 40000,
+          "to": 50000,
+          "count": 252
+        },
+        {
+          "from": 50000,
+          "to": 60000,
+          "count": 188
+        },
+        {
+          "from": 60000,
+          "to": 70000,
+          "count": 207
+        },
+        {
+          "from": 70000,
+          "to": 80000,
+          "count": 124
+        },
+        {
+          "from": 80000,
+          "to": 90000,
+          "count": 105
+        },
+        {
+          "from": 90000,
+          "to": 100000,
+          "count": 92
+        },
+        {
+          "from": 100000,
+          "to": 110000,
+          "count": 80
+        },
+        {
+          "from": 110000,
+          "to": 120000,
+          "count": 60
+        },
+        {
+          "from": 120000,
+          "to": 130000,
+          "count": 52
+        },
+        {
+          "from": 130000,
+          "to": 140000,
+          "count": 51
+        },
+        {
+          "from": 140000,
+          "to": 150000,
+          "count": 45
+        },
+        {
+          "from": 150000,
+          "to": 160000,
+          "count": 46
+        },
+        {
+          "from": 160000,
+          "to": 170000,
+          "count": 42
+        },
+        {
+          "from": 170000,
+          "to": 180000,
+          "count": 38
+        },
+        {
+          "from": 180000,
+          "to": 190000,
+          "count": 24
+        },
+        {
+          "from": 190000,
+          "to": 200000,
+          "count": 30
+        },
+        {
+          "from": 200000,
+          "to": 210000,
+          "count": 23
+        },
+        {
+          "from": 210000,
+          "to": 220000,
+          "count": 26
+        },
+        {
+          "from": 220000,
+          "to": 230000,
+          "count": 21
+        },
+        {
+          "from": 230000,
+          "to": 240000,
+          "count": 22
+        },
+        {
+          "from": 240000,
+          "to": 250000,
+          "count": 22
+        },
+        {
+          "from": 250000,
+          "to": 260000,
+          "count": 20
+        },
+        {
+          "from": 260000,
+          "to": 270000,
+          "count": 15
+        },
+        {
+          "from": 270000,
+          "to": 280000,
+          "count": 15
+        },
+        {
+          "from": 280000,
+          "to": 290000,
+          "count": 10
+        },
+        {
+          "from": 290000,
+          "to": 300000,
+          "count": 13
+        },
+        {
+          "from": 300000,
+          "to": 310000,
+          "count": 10
+        },
+        {
+          "from": 310000,
+          "to": 320000,
+          "count": 17
+        },
+        {
+          "from": 320000,
+          "to": 330000,
+          "count": 13
+        }
+      ],
+      "beyondLimit": 373
     }
   },
+  "severityRule": {
+    "matches": 9277,
+    "rows": 9277
+  },
+  "fileWrittenDate": "2026-05-31",
+  "year2026ByMonth": [
+    {
+      "month": 1,
+      "events": 11,
+      "afterFileWritten": 0
+    },
+    {
+      "month": 2,
+      "events": 12,
+      "afterFileWritten": 0
+    },
+    {
+      "month": 3,
+      "events": 22,
+      "afterFileWritten": 0
+    },
+    {
+      "month": 4,
+      "events": 7,
+      "afterFileWritten": 0
+    },
+    {
+      "month": 5,
+      "events": 10,
+      "afterFileWritten": 0
+    },
+    {
+      "month": 6,
+      "events": 16,
+      "afterFileWritten": 16
+    },
+    {
+      "month": 7,
+      "events": 66,
+      "afterFileWritten": 66
+    },
+    {
+      "month": 8,
+      "events": 70,
+      "afterFileWritten": 70
+    },
+    {
+      "month": 9,
+      "events": 75,
+      "afterFileWritten": 75
+    },
+    {
+      "month": 10,
+      "events": 33,
+      "afterFileWritten": 33
+    },
+    {
+      "month": 11,
+      "events": 21,
+      "afterFileWritten": 21
+    },
+    {
+      "month": 12,
+      "events": 19,
+      "afterFileWritten": 19
+    }
+  ],
   "futureCutoff": "2026-12-18",
   "futureDatedEvents": 8,
   "splits": [

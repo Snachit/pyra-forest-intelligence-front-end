@@ -42,22 +42,22 @@ const vertexShader = /* glsl */ `
     // Static crowns: overlapping bumps give the canopy its texture.
     float crown = sin(p.x * 2.1 + aSeed * 3.0) * cos(p.z * 2.6 + aSeed * 2.0) * 0.11
                 + sin(p.x * 0.55 - p.z * 0.4) * 0.16;
-    // Wind.
-    float sway = sin(p.x * 0.6 + t * 0.7 + aSeed * 6.2831) * 0.05
-               + sin(p.z * 1.1 - t * 0.5) * 0.06;
+    // Wind, slow: a full sway takes about 18 s.
+    float sway = sin(p.x * 0.6 + t * 0.35 + aSeed * 6.2831) * 0.05
+               + sin(p.z * 1.1 - t * 0.25) * 0.06;
 
     float heat = 0.0;
     float wave = 0.0;
     for (int i = 0; i < ${HITS}; i++) {
       vec3 hit = uHits[i];
       float age = uTime - hit.z;
-      if (age < 0.0 || age > 4.0) continue;
+      if (age < 0.0 || age > 7.0) continue;
       float d = distance(p.xz, hit.xy);
-      float front = age * 2.6;
+      float front = age * 1.4;
       float ring = exp(-pow((d - front) * 2.4, 2.0));
-      float fade = exp(-age * 1.25);
+      float fade = exp(-age * 0.7);
       wave += ring * fade * 0.42;
-      heat += exp(-d * d * 1.4) * exp(-age * 1.3) * 1.1 + ring * fade * 0.55;
+      heat += exp(-d * d * 1.4) * exp(-age * 0.75) * 1.1 + ring * fade * 0.55;
     }
 
     p.y += crown + sway + wave;

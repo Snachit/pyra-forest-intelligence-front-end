@@ -181,6 +181,32 @@ for (let lo = 0; lo < RAW_LIMIT; lo += RAW_BIN) {
   rawHistogram.push({ from: lo, to: lo + RAW_BIN, count: areas.filter((x) => x >= lo && x < lo + RAW_BIN).length });
 }
 
+// Finer raw bins for the landing skew chart: same bar count as the log view
+// (33 bins of log1p ≥ 1), so the two views can morph bar for bar.
+const RAW_FINE_BIN = 10000;
+const RAW_FINE_LIMIT = 330000;
+const rawFine = [];
+for (let lo = 0; lo < RAW_FINE_LIMIT; lo += RAW_FINE_BIN) {
+  rawFine.push({ from: lo, to: lo + RAW_FINE_BIN, count: areas.filter((x) => x >= lo && x < lo + RAW_FINE_BIN).length });
+}
+
+// ---------- severity rule (reports/dataset_audit.md §5.3) ----------
+// severity = max(class(area; 1k/10k/50k ha), class(FRP; 200/800/2,000 MW))
+const LEVELS = ["Low", "Moderate", "High", "Extreme"];
+const levelOf = (x, [a, b, c]) => (x >= c ? 3 : x >= b ? 2 : x >= a ? 1 : 0);
+const severityMatches = rows.filter(
+  (r) => LEVELS[Math.max(levelOf(num(r, "burn_area_hectares"), [1e3, 1e4, 5e4]), levelOf(num(r, "fire_radiative_power_mw"), [200, 800, 2000]))] === str(r, "severity"),
+).length;
+
+// ---------- events after the file's own stored write time ----------
+// reports/dataset_provenance.md: both CSVs carry a stored time of 2026-05-31 09:31:28 UTC.
+const FILE_WRITTEN = "2026-05-31";
+const year2026ByMonth = Array.from({ length: 12 }, (_, i) => {
+  const ym = `2026-${String(i + 1).padStart(2, "0")}`;
+  const inMonth = rows.filter((r) => str(r, "date").startsWith(ym));
+  return { month: i + 1, events: inMonth.length, afterFileWritten: inMonth.filter((r) => str(r, "date") > FILE_WRITTEN).length };
+});
+
 // ---------- splits ----------
 const kept = rows.filter((r) => str(r, "date") <= FUTURE_CUTOFF);
 const splits = SPLITS.map((s) => {
@@ -232,7 +258,11 @@ const stats = {
     over10MHa: areas.filter((a) => a > 1e7).length,
     logHistogram,
     rawHistogram: { binHa: RAW_BIN, limitHa: RAW_LIMIT, bins: rawHistogram, beyondLimit: areas.filter((a) => a >= RAW_LIMIT).length },
+    rawFine: { binHa: RAW_FINE_BIN, limitHa: RAW_FINE_LIMIT, bins: rawFine, beyondLimit: areas.filter((a) => a >= RAW_FINE_LIMIT).length },
   },
+  severityRule: { matches: severityMatches, rows: rows.length },
+  fileWrittenDate: FILE_WRITTEN,
+  year2026ByMonth,
   futureCutoff: FUTURE_CUTOFF,
   futureDatedEvents: futureRows.length,
   splits,
@@ -250,4 +280,6 @@ console.log(`Events   ${rows.length} · regions ${regions.length} · ${years[0]}
 console.log(`Skew     raw ${stats.target.skewRaw} → log1p ${stats.target.skewLog} · top 1 % share ${stats.target.top1Share}`);
 console.log(`Splits   ${splits.map((s) => `${s.name} ${s.events} (of ${s.eventsBeforeExclusion})`).join(" · ")}`);
 console.log(`Future   ${futureRows.length} events after ${FUTURE_CUTOFF} excluded`);
+console.log(`Severity rule matches ${severityMatches} of ${rows.length} rows`);
+console.log(`After    ${FILE_WRITTEN}: ${year2026ByMonth.reduce((n, m) => n + m.afterFileWritten, 0)} events`);
 console.log(`Wrote    ${OUT_PATH}`);

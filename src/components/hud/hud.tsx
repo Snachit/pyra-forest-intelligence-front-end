@@ -109,7 +109,7 @@ export function Mark({ size = 30 }: { size?: number }) {
   const cut = "var(--mark-cut, var(--void))";
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="mark" overflow="visible">
-      <ellipse className="mark-orbit" cx={cx} cy={cy} rx={rx} ry={ry} transform={`rotate(${rotate} ${cx} ${cy})`} fill="none" stroke="var(--canopy)" strokeWidth="1.15" />
+      <ellipse className="mark-orbit" pathLength={100} cx={cx} cy={cy} rx={rx} ry={ry} transform={`rotate(${rotate} ${cx} ${cy})`} fill="none" stroke="var(--canopy)" strokeWidth="1.15" />
       <g className="mark-tree" stroke={cut} strokeWidth="1.5" paintOrder="stroke" strokeLinejoin="round">
         {MARK.tiers.map((d) => (
           <path key={d} d={d} fill="var(--canopy)" />
@@ -117,7 +117,7 @@ export function Mark({ size = 30 }: { size?: number }) {
         <path d={MARK.trunk} fill="var(--moss)" />
       </g>
       <path d={MARK.frontArc} fill="none" stroke={cut} strokeWidth="2.8" strokeLinecap="round" />
-      <path className="mark-front" d={MARK.frontArc} fill="none" stroke="var(--canopy)" strokeWidth="1.15" strokeLinecap="round" />
+      <path className="mark-front" pathLength={100} d={MARK.frontArc} fill="none" stroke="var(--canopy)" strokeWidth="1.15" strokeLinecap="round" />
       <g className="mark-flame">
         <g transform={MARK.flameFit}>
           <path d={MARK.flame} fill="var(--fire)" stroke={cut} strokeWidth="1.8" paintOrder="stroke" strokeLinejoin="round" />

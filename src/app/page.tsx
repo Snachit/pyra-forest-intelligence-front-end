@@ -1,15 +1,15 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { LogHistogram } from "@/components/charts/charts";
 import { Icon } from "@/components/hud/icon";
 import { StatusChip, Wordmark } from "@/components/hud/hud";
 import { HeroGlobe } from "@/components/landing/hero-globe";
 import { CanopyFooter } from "@/components/landing/canopy-footer";
 import { LeakScanner } from "@/components/landing/leak-scanner";
 import { Reveal } from "@/components/landing/reveal";
+import { SkewPanel } from "@/components/landing/skew-panel";
 import { site } from "@/config/site";
 import { IgniteButton } from "@/components/hud/ignite-button";
-import { formatHa, formatInt, formatPct } from "@/lib/format";
+import { formatHa, formatInt } from "@/lib/format";
 import { stats } from "@/lib/stats";
 
 const { totals, target } = stats;
@@ -90,34 +90,7 @@ export default function Home() {
             </p>
           </div>
           <LeakScanner />
-          <dl className="facts-strip">
-            <div className="fact-item fact-skew">
-              <dt>Skew of burned area, before and after a log transform</dt>
-              <dd>
-                <span className="fact-number">
-                  {target.skewRaw.toFixed(1)}
-                  <Icon name="arrow" size={26} />
-                  {target.skewLog.toFixed(2)}
-                </span>
-                <span className="fact-note">The largest 1 % of fires hold {formatPct(target.top1Share)} of all burned area, so PYRA models log(1 + area).</span>
-                <LogHistogram compact />
-              </dd>
-            </div>
-            <div className="fact-item">
-              <dt>of severity labels follow an exact rule on the answer</dt>
-              <dd>
-                <span className="fact-number">100 %</span>
-                <span className="fact-note">Severity, emissions and evacuations are derived from burned area. Using them would leak the target.</span>
-              </dd>
-            </div>
-            <div className="fact-item">
-              <dt>fires are dated after the file itself was written</dt>
-              <dd>
-                <span className="fact-number">300</span>
-                <span className="fact-note">With an ENSO index that is a sine wave and satellites used before launch, this points to generated data.</span>
-              </dd>
-            </div>
-          </dl>
+          <SkewPanel />
         </Reveal>
 
         <Reveal className="track-section" aria-labelledby="track-title">

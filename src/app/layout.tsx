@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Splash } from "@/components/hud/splash";
 import { site } from "@/config/site";
 import "./globals.css";
 
@@ -33,9 +34,11 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-// Marks that JavaScript runs (reveal animations may hide content until played),
-// and restores the collapsed sidebar before first paint, so it never flashes open.
-const railScript = `document.documentElement.classList.add("js");try{if(localStorage.getItem("pyra.rail")==="collapsed")document.documentElement.dataset.rail="collapsed"}catch(e){}`;
+// Runs before first paint:
+// - marks that JavaScript runs (reveal animations and the splash rely on it);
+// - skips the splash if it already played in this tab;
+// - restores the collapsed sidebar, so it never flashes open.
+const railScript = `(function(d){d.classList.add("js");try{if(sessionStorage.getItem("pyra.splash"))d.classList.add("splash-seen")}catch(e){}try{if(localStorage.getItem("pyra.rail")==="collapsed")d.dataset.rail="collapsed"}catch(e){}})(document.documentElement)`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -43,7 +46,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: railScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <Splash />
+        {children}
+      </body>
     </html>
   );
 }

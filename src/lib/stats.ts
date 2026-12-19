@@ -50,7 +50,11 @@ export type DatasetStats = {
     over10MHa: number;
     logHistogram: { from: number; to: number; count: number }[];
     rawHistogram: { binHa: number; limitHa: number; bins: { from: number; to: number; count: number }[]; beyondLimit: number };
+    rawFine: { binHa: number; limitHa: number; bins: { from: number; to: number; count: number }[]; beyondLimit: number };
   };
+  severityRule: { matches: number; rows: number };
+  fileWrittenDate: string;
+  year2026ByMonth: { month: number; events: number; afterFileWritten: number }[];
   futureCutoff: string;
   futureDatedEvents: number;
   splits: { name: string; label: string; from: number; to: number; events: number; eventsBeforeExclusion: number; anomalyShare: number }[];
