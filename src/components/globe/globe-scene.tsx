@@ -66,7 +66,7 @@ function Land() {
   }, []);
   return (
     <points geometry={geometry}>
-      <pointsMaterial color="#5d6f8c" size={0.0085} sizeAttenuation transparent opacity={0.85} depthWrite={false} />
+      <pointsMaterial color="#2f9a63" size={0.0085} sizeAttenuation transparent opacity={0.78} depthWrite={false} />
     </points>
   );
 }
@@ -87,12 +87,12 @@ function Graticule() {
   }, []);
   return (
     <lineSegments geometry={geometry}>
-      <lineBasicMaterial color="#1d2a3d" transparent opacity={0.55} depthWrite={false} />
+      <lineBasicMaterial color="#163024" transparent opacity={0.6} depthWrite={false} />
     </lineSegments>
   );
 }
 
-/** Dark body that hides the far side, plus a thin atmospheric rim. */
+/** Dark body that hides the far side, plus a thin forest-green atmospheric rim. */
 function Body({ onBlock }: { onBlock: (e: ThreeEvent<PointerEvent>) => void }) {
   const rim = useMemo(
     () =>
@@ -101,9 +101,9 @@ function Body({ onBlock }: { onBlock: (e: ThreeEvent<PointerEvent>) => void }) {
         side: THREE.BackSide,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
-        uniforms: { color: { value: new THREE.Color("#ff8a4c") } },
+        uniforms: { color: { value: new THREE.Color("#2fbf71") } },
         vertexShader: `varying vec3 vNormal; void main(){ vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
-        fragmentShader: `uniform vec3 color; varying vec3 vNormal; void main(){ float i = pow(0.62 - dot(vNormal, vec3(0.0,0.0,1.0)), 4.0); gl_FragColor = vec4(color, 1.0) * i * 0.9; }`,
+        fragmentShader: `uniform vec3 color; varying vec3 vNormal; void main(){ float i = pow(0.62 - dot(vNormal, vec3(0.0,0.0,1.0)), 4.0); gl_FragColor = vec4(color, 1.0) * i * 0.8; }`,
       }),
     [],
   );
@@ -111,7 +111,7 @@ function Body({ onBlock }: { onBlock: (e: ThreeEvent<PointerEvent>) => void }) {
     <>
       <mesh onPointerOver={onBlock} onPointerMove={onBlock}>
         <sphereGeometry args={[RADIUS * 0.995, 64, 64]} />
-        <meshBasicMaterial color="#070b13" />
+        <meshBasicMaterial color="#040a06" />
       </mesh>
       <mesh material={rim} scale={1.16}>
         <sphereGeometry args={[RADIUS, 64, 64]} />

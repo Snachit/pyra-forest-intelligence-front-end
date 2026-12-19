@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type IconName = "globe" | "season" | "audit" | "target" | "model" | "arrow" | "info" | "alert" | "back" | "check" | "close" | "minus";
+export type IconName = "globe" | "season" | "audit" | "target" | "model" | "arrow" | "info" | "alert" | "back" | "check" | "close" | "minus" | "sidebar" | "menu" | "github" | "linkedin";
 
 const paths: Record<IconName, ReactNode> = {
   globe: (
@@ -50,6 +50,22 @@ const paths: Record<IconName, ReactNode> = {
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   minus: <path d="M6 12h12" />,
+  sidebar: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+      <path d="M9.5 4.5v15" />
+    </>
+  ),
+  menu: <path d="M4 7h16M4 12h16M4 17h10" />,
+  github: (
+    <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" />
+  ),
+  linkedin: (
+    <>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" />
+      <path d="M8 10.5V16M8 7.8v.01M11.5 16v-3.2c0-1.4 1-2.3 2.2-2.3s2 .8 2 2.3V16M11.5 10.5V16" />
+    </>
+  ),
 };
 
 export function Icon({ name, size = 18, className }: { name: IconName; size?: number; className?: string }) {

@@ -24,6 +24,10 @@ npm run dev            # http://localhost:3000
 
 Everything works offline: fonts are self-hosted and the globe's land dots are precomputed.
 
+## Credits for your portfolio
+
+Fill in `src/config/site.ts` (your name, GitHub, LinkedIn, the backend repository and, once deployed, the public URL). The footer shows a "Designed and built by" line with links, and the page metadata picks up the author. Empty fields are not shown.
+
 ## Run with Docker
 
 ```bash

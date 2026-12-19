@@ -3,6 +3,7 @@ import { LogHistogram } from "@/components/charts/charts";
 import { Icon } from "@/components/hud/icon";
 import { StatusChip, Wordmark } from "@/components/hud/hud";
 import { HeroGlobe } from "@/components/landing/hero-globe";
+import { site } from "@/config/site";
 import { formatHa, formatInt, formatPct } from "@/lib/format";
 import { stats } from "@/lib/stats";
 
@@ -29,7 +30,7 @@ export default function Home() {
           <div className="hero-veil" aria-hidden="true" />
           <header className="site-header">
             <Link href="/" className="wordmark-link" aria-label="PYRA home">
-              <Wordmark />
+              <Wordmark withTagline />
             </Link>
             <nav aria-label="Main">
               <Link href="/dashboard">Dashboard</Link>
@@ -178,8 +179,9 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className="footer-brand">
-          <Wordmark />
-          <p>Forest Intelligence. An academic machine-learning project, 2026.</p>
+          <Wordmark withTagline />
+          <p>An academic machine-learning project, 2026.</p>
+          <Credits />
         </div>
         <dl className="footer-status">
           <div>
@@ -205,5 +207,36 @@ export default function Home() {
         </nav>
       </footer>
     </>
+  );
+}
+
+/** "Designed and built by …" with profile links. Filled in from src/config/site.ts; hidden while empty. */
+function Credits() {
+  const { name, github, linkedin, repo } = site.author;
+  if (!name && !github && !linkedin && !repo) return null;
+  const links = [
+    { href: github, label: "GitHub", icon: "github" as const },
+    { href: linkedin, label: "LinkedIn", icon: "linkedin" as const },
+  ].filter((l) => l.href);
+  return (
+    <div className="credits">
+      {name && (
+        <p>
+          Designed and built by <strong>{name}</strong>
+        </p>
+      )}
+      <div className="credits-links">
+        {links.map((l) => (
+          <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="icon-button" aria-label={`${name || "Author"} on ${l.label}`}>
+            <Icon name={l.icon} size={18} />
+          </a>
+        ))}
+        {repo && (
+          <a href={repo} target="_blank" rel="noopener noreferrer" className="credits-repo">
+            Source code
+          </a>
+        )}
+      </div>
+    </div>
   );
 }

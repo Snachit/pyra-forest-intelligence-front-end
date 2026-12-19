@@ -82,25 +82,36 @@ export function PageHeader({ title, lede, children }: { title: string; lede: Rea
   );
 }
 
-export function Mark({ size = 22 }: { size?: number }) {
-  // A burn perimeter: an irregular ring around an ignition point.
+/**
+ * The PYRA mark: one silhouette, half pine tree and half flame.
+ * The stepped left edge is the forest; the curved right edge is the fire;
+ * the inner spark is the ignition point the model reasons about.
+ * Solid fills (no gradients) so it stays crisp at favicon size.
+ */
+export const MARK_PATHS = {
+  pine: "M16 2 L9.5 10.5 H12.5 L6.5 18 H10 L4.5 25 H14 V30 H16 Z",
+  flame: "M16 2 C18.2 5 19.4 9 18.6 13.4 C19.8 13 21.3 11.8 22 9 C23.5 12.8 27 15.5 27 20.5 C27 26 22.5 30 16 30 Z",
+  spark: "M19.2 27.2 C21.9 27 23.4 24.9 23 22.4 C22.7 20.6 21.4 19.4 20.9 17.6 C20 19.6 18.6 21 18.4 23.2 C18.2 25.3 18.6 26.6 19.2 27.2 Z",
+};
+
+export function Mark({ size = 30 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" className="mark">
-      <path
-        d="M12 2.8c3.2.2 5.3 1.8 6.9 4.1 1.5 2.2 2.6 4.3 1.9 7-.7 2.8-2.8 5.2-5.6 6.4-2.7 1.1-5.6.8-7.9-.8C5 17.9 3.3 15.6 3.2 12.8c-.1-2.9 1.1-5.4 3.2-7.4 1.7-1.6 3.4-2.7 5.6-2.6Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <circle cx="12" cy="12" r="2.6" fill="var(--ember)" />
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" className="mark">
+      <path d={MARK_PATHS.pine} fill="var(--canopy)" />
+      <path d={MARK_PATHS.flame} fill="var(--fire)" />
+      <path d={MARK_PATHS.spark} fill="var(--spark)" />
     </svg>
   );
 }
 
-export function Wordmark() {
+export function Wordmark({ withTagline = false }: { withTagline?: boolean }) {
   return (
     <span className="wordmark">
       <Mark />
-      <span>PYRA</span>
+      <span className="wordmark-text">
+        <span className="wordmark-name">PYRA</span>
+        {withTagline && <span className="wordmark-tagline">Forest Intelligence</span>}
+      </span>
     </span>
   );
 }
