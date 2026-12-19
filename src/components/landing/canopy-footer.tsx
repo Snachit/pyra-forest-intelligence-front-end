@@ -8,6 +8,11 @@
  * The WebGL map is code-split and client-only. It listens to the whole
  * footer, renders only while the footer is on screen, and stays still for
  * prefers-reduced-motion.
+ *
+ * Sticky reveal: when the footer fits in the window, it is pinned to the
+ * bottom behind the page, and the page slides up to uncover it. A footer
+ * taller than the window (small phones) scrolls normally, so none of it is
+ * ever out of reach.
  */
 import dynamic from "next/dynamic";
 import { useEffect, useState, type ReactNode } from "react";
@@ -18,25 +23,43 @@ const TopoField = dynamic(() => import("./topo-field"), { ssr: false, loading: (
 export function CanopyFooter({ children, bottom }: { children: ReactNode; bottom: ReactNode }) {
   const [footer, setFooter] = useState<HTMLElement | null>(null);
   const [inView, setInView] = useState(false);
+  const [fits, setFits] = useState(false);
   // Mount the scene the first time the footer comes near, then keep it (paused off-screen).
   const [seen, setSeen] = useState(false);
   const reduced = usePrefersReducedMotion();
 
+  // Pinned, the footer always sits at the bottom of the window behind the
+  // page, so it is "on screen" only once the end of the page above has
+  // scrolled past the bottom edge (with 200 px of lead).
   useEffect(() => {
     if (!footer) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setInView(entry.isIntersecting);
-        if (entry.isIntersecting) setSeen(true);
-      },
-      { rootMargin: "200px 0px" },
-    );
+    const above = footer.previousElementSibling;
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const edge = above ? above.getBoundingClientRect().bottom : footer.getBoundingClientRect().top;
+      const visible = edge < window.innerHeight + 200;
+      setInView(visible);
+      if (visible) setSeen(true);
+      setFits(footer.offsetHeight <= window.innerHeight);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+    const observer = new ResizeObserver(schedule);
     observer.observe(footer);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
   }, [footer]);
 
   return (
-    <footer className="canopy-footer" ref={setFooter}>
+    <footer className={fits ? "canopy-footer is-pinned" : "canopy-footer"} ref={setFooter}>
       <div className="canopy-stage" aria-hidden="true">
         {seen && <TopoField target={footer} active={inView} motion={!reduced} />}
       </div>

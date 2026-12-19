@@ -1443,6 +1443,20 @@ select {
   border-top: 1px solid var(--line);
   background: var(--void);
 }
+/* Sticky reveal: the page is a sheet over the footer and slides up off it. */
+.landing {
+  position: relative;
+  z-index: 1;
+  background:
+    radial-gradient(1100px 560px at 88% -12%, rgba(255, 74, 43, 0.07), transparent 60%),
+    var(--void);
+  box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.75);
+}
+.canopy-footer.is-pinned {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+}
 .footer-main,
 .canopy-band,
 .footer-bottom {
