@@ -183,20 +183,32 @@ select {
   border-radius: var(--radius-sm);
 }
 
-/* Hover: the flame flickers gently and the orbit brightens. Nothing else moves. */
+/* Hover: one transition, eased back on leave. The flame rises, the orbit
+   brightens and the satellite glides along the front arc. */
+.mark-flame {
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mark-spark {
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+:is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark {
+  filter: drop-shadow(0 0 12px rgba(255, 74, 43, 0.55));
+}
 :is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-orbit {
-  opacity: 0.9;
+  opacity: 1;
 }
 :is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-flame {
-  animation: mark-flicker 1.6s ease-in-out infinite;
+  transform: translateY(-1px) scale(1.14);
 }
-@keyframes mark-flicker {
-  0%,
-  100% {
-    transform: scale(1, 1);
+:is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-spark {
+  stroke-dashoffset: -18;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-flame {
+    transform: none;
   }
-  50% {
-    transform: scale(0.97, 1.06);
+  :is(.wordmark-link:hover, .wordmark-link:focus-visible) .mark-spark {
+    stroke-dashoffset: -74;
   }
 }
 
@@ -295,100 +307,107 @@ select {
 }
 
 /* ---------- buttons (src/components/hud/ignite-button.tsx) ----------
-   Calm by design: a colour shift and a 3px arrow nudge on hover, nothing else. */
+   "Fire fill": a dark rectangle with a thin edge; on hover the colour fills it
+   from the left and the arrow slides. */
 
 .ignite {
+  --edge: rgba(255, 74, 43, 0.7);
+  --edge-hover: var(--fire);
+  --fill: var(--fire);
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
   height: 48px;
-  padding: 0 24px;
-  border: 1px solid transparent;
-  border-radius: 999px;
+  padding: 0 22px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #120c0a;
+  color: #fff7f2;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.005em;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
+  transition: border-color 0.25s ease;
 }
-.ignite.ignite-has-arrow {
-  padding-right: 6px;
+.ignite::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ignite:hover,
+.ignite:focus-visible {
+  border-color: var(--edge-hover);
+}
+.ignite:hover::before,
+.ignite:focus-visible::before {
+  transform: scaleX(1);
 }
 .ignite:active {
   scale: 0.985;
 }
+.ignite-label {
+  position: relative;
+}
 .ignite-arrow {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
+  display: inline-flex;
   flex: none;
-  border-radius: 50%;
-  transition:
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 0.2s ease;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.ignite-arrow svg {
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.ignite:hover .ignite-arrow svg {
-  transform: translateX(3px);
+.ignite:hover .ignite-arrow,
+.ignite:focus-visible .ignite-arrow {
+  transform: translateX(4px);
 }
 
-/* Primary: solid fire red, the arrow in a darker disc. */
-.ignite-primary {
-  color: #fff7f2;
-  background: var(--fire);
-}
-.ignite-primary:hover {
-  background: #ff5f3a;
-}
-.ignite-primary .ignite-arrow {
-  background: rgba(60, 8, 2, 0.28);
-}
-
-/* Secondary: outlined in forest green. */
 .ignite-ghost {
+  --edge: rgba(47, 191, 113, 0.45);
+  --edge-hover: var(--canopy);
+  --fill: rgba(47, 191, 113, 0.14);
+  background: rgba(8, 16, 12, 0.6);
   color: var(--frost);
-  background: transparent;
-  border-color: rgba(47, 191, 113, 0.38);
-}
-.ignite-ghost:hover {
-  border-color: var(--canopy);
-  background: rgba(47, 191, 113, 0.08);
 }
 .ignite-ghost .ignite-arrow {
-  width: auto;
-  height: auto;
   color: var(--leaf);
 }
 
 .ignite-block {
   width: 100%;
 }
-.ignite-block.ignite-has-arrow {
-  padding-left: 48px;
-}
 .ignite-block .ignite-label {
   flex: 1;
   text-align: center;
 }
+.ignite-block.ignite-has-arrow {
+  padding-left: 50px;
+}
 
 .ignite:disabled {
   cursor: not-allowed;
-  color: var(--dim);
+  border-color: var(--line-strong);
   background: var(--deck-2);
-  border-color: var(--line);
+  color: var(--dim);
 }
-.ignite:disabled .ignite-arrow,
-.ignite:disabled .ignite-arrow svg {
+.ignite:disabled::before {
+  display: none;
+}
+.ignite:disabled .ignite-arrow {
   transform: none;
-  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ignite::before,
+  .ignite-arrow {
+    transition: none;
+  }
 }
 
 .icon-button {
@@ -876,6 +895,7 @@ select {
   position: relative;
   z-index: 1;
   margin: 0 0 0.04em;
+  padding: 0 0.1em;
   font-size: clamp(120px, 23vw, 380px);
   font-weight: 800;
   line-height: 0.8;

@@ -1,10 +1,10 @@
 /**
  * The app's button, as a link or a <button>.
  *
- * primary → solid fire red, arrow in a darker disc (shown by default)
- * ghost   → outlined in forest green (no arrow unless asked)
+ * primary → dark, with a fire-red edge; red fills it from the left on hover
+ * ghost   → the same, with a forest-green edge and a faint green fill
  *
- * Hover is deliberately calm: a colour shift and a small arrow nudge (globals.css, .ignite).
+ * All styling lives in globals.css (.ignite).
  */
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ComponentProps, ReactNode } from "react";
