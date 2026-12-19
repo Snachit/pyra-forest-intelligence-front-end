@@ -44,10 +44,7 @@ export default function Home() {
 
           <HeroSeason>
             <h1 id="hero-title">If a fire starts here, how large could it grow?</h1>
-            <p className="hero-lede">
-              PYRA estimates the burned area of a wildfire from what is known before it ignites: the place, the time of year, the climate and the vegetation. It is
-              a machine-learning project built on a dataset we audited and found to be synthetic.
-            </p>
+            <p className="hero-lede">Burned-area estimates from what is known before ignition: the place, the season, the climate and the vegetation.</p>
             <div className="hero-actions">
               <IgniteButton href="/dashboard">Open the dashboard</IgniteButton>
               <IgniteButton href="/dashboard/audit" variant="ghost">
@@ -57,7 +54,7 @@ export default function Home() {
           </HeroSeason>
 
           <p className="hero-facts">
-            {formatInt(totals.events)} fires · {totals.regions} regions in {totals.countries} countries · {totals.firstYear}–{totals.lastYear} · drag the Earth, select a region
+            {formatInt(totals.events)} fires · {totals.regions} regions in {totals.countries} countries · {totals.firstYear}–{totals.lastYear} · an audited, synthetic dataset
           </p>
         </section>
 

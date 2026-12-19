@@ -570,96 +570,6 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
-/* month bar (src/components/landing/season-scrubber.tsx) */
-.season {
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  width: min(100%, 440px);
-  margin: 44px auto 0;
-}
-.season-bar {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-  width: 100%;
-}
-.season-play {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  background: var(--night);
-  color: var(--frost);
-  cursor: pointer;
-  transition: border-color 0.2s ease;
-}
-.season-play:hover {
-  border-color: var(--canopy);
-}
-.season-months {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 4px;
-}
-.season-months button {
-  display: grid;
-  justify-items: center;
-  align-content: end;
-  gap: 5px;
-  height: 40px;
-  padding: 0 0 2px;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: var(--dim);
-  cursor: pointer;
-}
-.season-months i {
-  width: 100%;
-  max-width: 22px;
-  height: calc(var(--h) * 20px);
-  min-height: 3px;
-  border-radius: 2px;
-  background: var(--line-strong);
-  transition: background 0.35s ease;
-}
-.season-months b {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 400;
-}
-.season-months button:hover i {
-  background: var(--moss);
-}
-.season-months button:hover {
-  color: var(--frost);
-}
-.season-months button[aria-pressed="true"] {
-  color: var(--frost);
-}
-.season-months button[aria-pressed="true"] i {
-  background: var(--fire);
-  box-shadow: 0 0 12px rgba(255, 74, 43, 0.45);
-}
-.season-caption {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 14px;
-  margin: 0;
-  color: var(--haze);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-.season-caption strong {
-  color: var(--frost);
-  font-weight: 600;
-}
 .site-header {
   grid-column: 1 / -1;
   justify-self: stretch;
@@ -693,25 +603,32 @@ select {
   padding: 2vh 0 4vh;
   pointer-events: none;
 }
-.hero-actions,
-.season {
+.hero-actions {
   pointer-events: auto;
 }
 .hero-copy h1 {
-  font-family: var(--display);
-  font-weight: 620;
-  font-size: clamp(40px, 5.6vw, 82px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  /* Same frost-to-green fill as the footer's PYRA, so the page opens and closes alike. */
   max-width: 13ch;
   margin-inline: auto;
-  text-shadow: 0 2px 30px rgba(5, 9, 7, 0.8);
+  /* Room for the "g" descender and the last glyph, which background-clip would cut. */
+  padding: 0 0.06em 0.1em;
+  font-family: var(--display);
+  font-weight: 640;
+  font-size: clamp(44px, 6.6vw, 100px);
+  line-height: 0.96;
+  letter-spacing: -0.052em;
+  color: transparent;
+  background: linear-gradient(180deg, #f1f6f2 0%, #c9dccf 55%, #6fae87 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 24px rgba(5, 9, 7, 0.85));
 }
 .hero-lede {
-  margin: 26px auto 0;
-  max-width: 54ch;
-  font-size: 17px;
-  color: var(--text);
+  margin: 22px auto 0;
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--haze);
   text-shadow: 0 1px 18px rgba(5, 9, 7, 0.9);
 }
 .hero-actions {
@@ -3241,8 +3158,5 @@ select {
     background:
       radial-gradient(96vw 54vh at 50% 52%, rgba(5, 9, 7, 0.93), rgba(5, 9, 7, 0.84) 60%, rgba(5, 9, 7, 0.4) 85%, transparent 100%),
       linear-gradient(180deg, rgba(5, 9, 7, 0.85) 0%, transparent 16%, transparent 84%, rgba(5, 9, 7, 0.9) 100%);
-  }
-  .season {
-    margin-top: 32px;
   }
 }
