@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import type React from "react";
 import { Icon } from "@/components/hud/icon";
 import { PageHeader, Panel, StatusChip } from "@/components/hud/hud";
-import { featurePolicy, honestyExperiments, provenanceEvidence, type FeatureStatus } from "@/data/audit";
+import { featurePolicy, leakageLadder, provenanceEvidence, type FeatureStatus } from "@/data/audit";
 
 export const metadata: Metadata = { title: "Data audit" };
 
@@ -66,19 +67,38 @@ export default function AuditPage() {
         </p>
       </Panel>
 
-      <Panel instrument title="The honesty experiment" note="The same model, trained twice. The gap between the two scores is what leakage would have hidden." status="pending">
-        <div className="honesty">
-          {honestyExperiments.map((x) => (
-            <div key={x.id} className={`honesty-case honesty-${x.id}`}>
-              <h3>{x.title}</h3>
-              <p>{x.description}</p>
-              <div className="honesty-value">
-                <span className="pending-value">R² pending</span>
-                <small>{x.expectation}, to be measured</small>
+      <Panel
+        instrument
+        title="The honesty experiment"
+        note="The same XGBoost, trained on 2001–2020 and scored on 2021–2022. Each step adds columns that would not exist before a fire starts."
+        status="real"
+      >
+        <ol className="ladder">
+          {leakageLadder.steps.map((s) => (
+            <li key={s.label} className={s.honest ? "ladder-row is-honest" : "ladder-row"}>
+              <div className="ladder-label">
+                <strong>{s.label}</strong>
+                <span>
+                  {s.detail} · {s.inputs} inputs
+                </span>
               </div>
-            </div>
+              <div className="ladder-bar" aria-hidden="true">
+                <i style={{ "--v": Math.max(0, s.r2Log) } as React.CSSProperties} />
+              </div>
+              <span className="ladder-value">
+                R² <b>{s.r2Log.toFixed(3)}</b>
+              </span>
+            </li>
           ))}
-        </div>
+        </ol>
+        <p className="panel-foot">
+          <Icon name="info" size={15} />
+          <span>
+            The leakiest model explains 99 % of the variation and could never be used: when you need an estimate, those columns do not exist yet. A random split
+            inflates the score too: R² {leakageLadder.randomSplit.randomCv.toFixed(3)} in random cross-validation, {leakageLadder.randomSplit.laterYears.toFixed(3)} when
+            the same model meets later years.
+          </span>
+        </p>
       </Panel>
     </>
   );

@@ -9,7 +9,7 @@ export default function ModelPage() {
     <>
       <PageHeader
         title="Model"
-        lede="What the model learns from, how it is validated, and how well it does. Results appear here once the backend has trained and saved it."
+        lede="What the model learns from, how it was chosen, and how well it does on years it never saw. Read live from the backend's model card."
       />
       <ModelCard />
     </>

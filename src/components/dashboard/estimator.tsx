@@ -182,18 +182,21 @@ function Result({ result, region, pending }: { result: { estimate: Estimate; req
   return (
     <Panel instrument className="result" title="Estimate" status={isModel ? "live" : "baseline"}>
       <div className="result-figure" aria-live="polite">
-        <span className="result-label">If a fire starts in {region.name}, its median size is about</span>
-        <strong>{formatHa(e.estimated_median_ha)}</strong>
-        {e.interval_ha && (
-          <span className="result-range">
-            {isModel ? "Likely range" : "Half of past fires here burned"} {formatHa(e.interval_ha[0], false)} to {formatHa(e.interval_ha[1])}
+        <span className="result-label">If a fire starts in {region.name}, its typical size is about</span>
+        <strong>{formatHa(e.hectares)}</strong>
+        <span className="result-range">
+          {e.range.label}: {formatHa(e.range.low, false)} to {formatHa(e.range.high)}
+        </span>
+        {e.range.coverage !== undefined && (
+          <span className="result-range-note">
+            In the validation years, {Math.round(e.range.coverage * 100)} % of fires ended up within this range of their estimate.
           </span>
         )}
       </div>
 
       <div className="result-scale">
         <h3>Against this region&apos;s recorded fires</h3>
-        <SizeScale region={region} estimate={{ median: e.estimated_median_ha, interval: e.interval_ha }} />
+        <SizeScale region={region} estimate={{ median: e.hectares, interval: [e.range.low, e.range.high] }} />
         <p className="legend">
           <span>
             <i className="swatch swatch-box" /> Middle half of past fires
@@ -207,15 +210,32 @@ function Result({ result, region, pending }: { result: { estimate: Estimate; req
         </p>
       </div>
 
+      {e.warnings.map((w) => (
+        <p key={w} className="notice" role="status">
+          <Icon name="alert" size={16} />
+          {w}
+        </p>
+      ))}
+
+      {isModel && e.modelQuality && (
+        <p className="notice notice-quiet">
+          <Icon name="info" size={16} />
+          {e.modelQuality}
+        </p>
+      )}
+
       {!isModel && (
         <p className="notice notice-quiet">
           <Icon name="info" size={16} />
-          The trained model is not connected yet, so this is the region&apos;s historical median. It ignores the date and exact location. The model will use both.
+          {e.fallbackReason === "unreachable"
+            ? "The model API did not answer, so this is the region's historical median instead."
+            : "The model API is not connected, so this is the region's historical median instead."}{" "}
+          It ignores the date and exact location; the model uses both.
         </p>
       )}
 
       <details className="request">
-        <summary>Request sent to the model</summary>
+        <summary>{isModel ? `Request sent to the model (${e.modelVersion})` : "Request the model would receive"}</summary>
         <pre>{JSON.stringify(request, null, 2)}</pre>
       </details>
 

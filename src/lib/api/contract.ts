@@ -1,14 +1,15 @@
 /**
  * The contract between this dashboard and the PYRA FastAPI backend.
  *
- * These types mirror the planned Pydantic schemas (backend workmap, step 7):
+ * These types mirror the backend's Pydantic schemas and model card
+ * (pyra/api/schemas.py, pyra/api/main.py):
  *   GET  /health       → Health
- *   GET  /model/info   → ModelInfo   (the backend's models/model_card.json)
+ *   GET  /model/info   → ModelInfo
  *   POST /predict      PredictRequest → PredictResponse
  *
  * Field names use snake_case because they are the JSON the API sends.
- * When the backend schemas are final, update this file first; the compiler
- * then points at every place in the UI that must follow.
+ * If the backend schemas change, update this file first; the compiler then
+ * points at every place in the UI that must follow.
  */
 
 export type Health = {
@@ -16,9 +17,9 @@ export type Health = {
   model_loaded: boolean;
 };
 
-/** Only features that are plausibly known before ignition (workmap D3). */
+/** The six raw inputs, all known before a fire starts. */
 export type PredictRequest = {
-  /** ISO date, YYYY-MM-DD. The backend derives day-of-year sin/cos and hemisphere. */
+  /** ISO date, YYYY-MM-DD. The backend turns it into a cyclical day of the year. */
   date: string;
   latitude: number;
   longitude: number;
@@ -28,43 +29,95 @@ export type PredictRequest = {
 };
 
 export type PredictResponse = {
-  /** expm1 of the predicted log area: a median in hectares, not a mean. */
-  estimated_median_ha: number;
-  /** Optional uncertainty band in hectares, [low, high]. */
-  interval_ha?: [number, number];
-  disclaimer: string;
-  model_version?: string;
+  /** Typical (median-type) burned area if a fire starts, in hectares. */
+  estimate_hectares: number;
+  range: {
+    low_hectares: number;
+    high_hectares: number;
+    /** Share of validation-year fires that fell inside such a range (0.8). */
+    coverage: number;
+    meaning: string;
+  };
+  inputs_used: Record<string, string | number>;
+  region: Record<string, unknown> | null;
+  warnings: string[];
+  model_version: string;
+  model_quality: string;
+  limitations: string[];
 };
 
-export type ModelMetric = {
+/** One row of the validation comparison: a candidate model or a baseline. */
+export type ModelScore = {
   model: string;
-  /** Primary metric for model selection (workmap D10). */
+  kind: "candidate" | "baseline";
   rmse_log: number;
   mae_log: number;
   r2_log: number;
+  within_factor_2: number;
+  within_factor_10: number;
   median_ae_ha: number;
-  mae_ha?: number;
-  rmse_ha?: number;
+  mae_ha: number;
+  rmse_ha: number;
+  cv_rmse_log: number | null;
+  diff_vs_best_baseline: number | null;
+  diff_ci_low: number | null;
+  diff_ci_high: number | null;
 };
+
+type TestScores = { rmse_log: number; mae_log: number; r2_log: number; within_factor_2: number; median_ae_ha: number };
 
 export type ModelInfo = {
-  name: string;
-  version: string;
-  trained_at: string;
-  data_sha256: string;
-  target: string;
-  features: string[];
-  split: { train: string; validation: string; test: string };
+  model_version: string;
+  created_at: string;
+  task: string;
+  intended_use: string;
+  limitations: string[];
   selected_model: string;
-  metrics: { validation: ModelMetric[]; test?: ModelMetric[] };
-  honesty?: { leaky_r2_log?: number; honest_r2_log?: number; random_split_r2_log?: number };
+  hyperparameters: Record<string, number | string>;
+  target: { column: string; transform: string; inverse: string };
+  /** Input name → why it is allowed. */
+  inputs: Record<string, string>;
+  /** Column name → why it is excluded. */
+  excluded_columns: Record<string, string>;
+  training_data: { file_sha256: string; years: [number, number]; rows: number; event_date_cutoff: string; note: string };
+  selection: {
+    selected_model: string;
+    best_baseline: string;
+    difference_rmse_log: number;
+    difference_95ci: [number, number];
+    beats_best_baseline: boolean;
+  };
+  validation_comparison?: ModelScore[];
+  test_evaluation: {
+    years: [number, number];
+    rows: number;
+    model: TestScores;
+    baseline: TestScores;
+    difference_rmse_log: number;
+    difference_95ci: [number, number];
+    beats_baseline: boolean;
+    note: string;
+  } | null;
+  environment: Record<string, string>;
+  model_quality: string;
+  uncertainty_interval: { coverage: number; factor_low: number; factor_high: number; measured_on: string };
 };
 
-/** What the UI receives from the client, whatever answered the request. */
+/** What the estimator shows, whichever source answered. */
 export type EstimateSource = "model" | "baseline";
 
-export type Estimate = PredictResponse & {
+export type Estimate = {
   source: EstimateSource;
+  /** Median-type burned area in hectares. */
+  hectares: number;
+  /** Range in hectares, its label, and (for the model) the share of validation fires it held. */
+  range: { low: number; high: number; label: string; coverage?: number };
+  warnings: string[];
+  disclaimer: string;
+  modelVersion?: string;
+  modelQuality?: string;
+  /** Why the baseline answered instead of the model. */
+  fallbackReason?: "not-configured" | "unreachable";
 };
 
 export type ApiStatus = "not-configured" | "checking" | "online" | "offline";

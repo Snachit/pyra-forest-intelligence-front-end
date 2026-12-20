@@ -3,7 +3,7 @@
  * Status chips make the source of every number visible:
  *   real     → computed from the CSV
  *   baseline → the regional historical median (not a model)
- *   pending  → needs the trained model; the backend is not connected yet
+ *   pending  → needs the trained model, and the API is not connected
  *   live     → answered by the FastAPI model
  */
 import type { ReactNode } from "react";
@@ -13,7 +13,7 @@ export type StatusKind = "real" | "baseline" | "pending" | "live" | "offline";
 const STATUS_TEXT: Record<StatusKind, string> = {
   real: "Real data",
   baseline: "Baseline",
-  pending: "Model pending",
+  pending: "Not connected",
   live: "Live model",
   offline: "API offline",
 };

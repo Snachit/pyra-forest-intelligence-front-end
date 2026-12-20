@@ -1,10 +1,9 @@
 /**
- * The per-region baseline, used while the trained model is not available.
+ * The per-region baseline, used when the trained model is not available.
  *
- * It is "baseline 2" from the dataset audit: the historical median burned
- * area of the region, with its interquartile range as the band. Any real
- * model must beat it, so showing it is honest: it is real data, and it is
- * labelled as a baseline, never as a model prediction.
+ * It is the region's historical median burned area, with its interquartile
+ * range as the band. It is real data, and it is always labelled as a
+ * baseline, never as a model prediction.
  *
  * It uses the whole file (all years), so it is a description of the data,
  * not an evaluated predictor.
@@ -15,11 +14,13 @@ import type { Region } from "../stats";
 export const BASELINE_DISCLAIMER =
   "Historical median for this region, not a model prediction. Conditional on a fire occurring. Synthetic dataset. Not a forecast.";
 
-export function baselineEstimate(region: Region): Estimate {
+export function baselineEstimate(region: Region, fallbackReason: Estimate["fallbackReason"]): Estimate {
   return {
     source: "baseline",
-    estimated_median_ha: region.burnArea.median,
-    interval_ha: [region.burnArea.p25, region.burnArea.p75],
+    hectares: region.burnArea.median,
+    range: { low: region.burnArea.p25, high: region.burnArea.p75, label: "Half of past fires here burned" },
+    warnings: [],
     disclaimer: BASELINE_DISCLAIMER,
+    fallbackReason,
   };
 }

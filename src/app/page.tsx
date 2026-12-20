@@ -4,6 +4,7 @@ import { Icon } from "@/components/hud/icon";
 import { StatusChip, Wordmark } from "@/components/hud/hud";
 import { HeroSeason } from "@/components/landing/hero-season";
 import { CanopyFooter } from "@/components/landing/canopy-footer";
+import { ModelStatus } from "@/components/landing/model-status";
 import { LeakScanner } from "@/components/landing/leak-scanner";
 import { Reveal } from "@/components/landing/reveal";
 import { SkewPanel } from "@/components/landing/skew-panel";
@@ -21,7 +22,7 @@ const pipeline = [
   { step: "Time-based split", detail: "Train 2001–20, validate 2021–22, test 2023–26", state: "done" },
   { step: "Models", detail: "Baselines, linear, random forest and XGBoost compared; model card written", state: "done" },
   { step: "API", detail: "FastAPI serving the saved pipeline: /predict and /model/info", state: "done" },
-  { step: "Dashboard", detail: "Real data today; connecting the live estimates to the API", state: "current" },
+  { step: "Dashboard", detail: "Live estimates and the model card, read from the API", state: "done" },
 ] as const;
 
 const stateText = { done: "Done", current: "In progress" } as const;
@@ -174,7 +175,7 @@ export default function Home() {
             <div>
               <dt>Model</dt>
               <dd>
-                <StatusChip kind="pending" />
+                <ModelStatus />
               </dd>
             </div>
           </dl>

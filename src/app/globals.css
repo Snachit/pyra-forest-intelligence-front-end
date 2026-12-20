@@ -2639,46 +2639,69 @@ select {
   font-size: 11px;
   color: var(--dim);
 }
-.honesty {
+.ladder {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
 }
-.honesty-case {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+.ladder-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 96px;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
 }
-.honesty-leakage {
-  border-color: rgba(255, 74, 43, 0.35);
+.ladder-label {
+  display: grid;
+  gap: 2px;
 }
-.honesty-case h3 {
-  font-size: 16px;
+.ladder-label strong {
+  font-size: 15px;
+  font-weight: 560;
+  color: var(--frost);
 }
-.honesty-case p {
-  font-size: 14px;
+.ladder-label span {
+  font-size: 13px;
   color: var(--haze);
 }
-.honesty-value {
-  margin-top: auto;
-  padding-top: 14px;
+.ladder-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.05);
+  overflow: hidden;
 }
-.honesty-value small {
+.ladder-bar i {
   display: block;
-  margin-top: 4px;
-  font-size: 12px;
-  color: var(--dim);
+  width: calc(var(--v) * 100%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--blaze), var(--fire));
+}
+.ladder-value {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--haze);
+}
+.ladder-value b {
+  font-weight: 500;
+  color: var(--frost);
+}
+.ladder-row.is-honest .ladder-label strong,
+.ladder-row.is-honest .ladder-value b {
+  color: var(--canopy);
+}
+/* A negative R² has no bar: a short green mark at zero says "this is the floor". */
+.ladder-row.is-honest .ladder-bar i {
+  width: 4px;
+  background: var(--canopy);
 }
 .pending-value {
   font-family: var(--mono);
   color: var(--dim);
   font-size: inherit;
-}
-.honesty-value .pending-value {
-  font-size: 24px;
 }
 
 /* =========================================================================
@@ -2825,6 +2848,12 @@ select {
   font-size: 14px;
   color: var(--frost);
 }
+.result-range-note {
+  max-width: 46ch;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--haze);
+}
 .result-scale h3 {
   font-size: 14px;
   font-weight: 500;
@@ -2908,6 +2937,67 @@ select {
 }
 .metrics tr.selected th {
   color: var(--ember);
+}
+.metrics tr.baseline th,
+.metrics tr.baseline td {
+  color: var(--haze);
+}
+.row-kind {
+  margin-left: 8px;
+  font-size: 11px;
+  color: var(--dim);
+}
+.panel-empty {
+  font-size: 14px;
+  color: var(--haze);
+}
+.test-result {
+  display: grid;
+  gap: 18px;
+}
+.test-figure {
+  display: grid;
+  gap: 4px;
+}
+.test-figure strong {
+  font-family: var(--display);
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 640;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--frost);
+}
+.test-figure span {
+  font-size: 14px;
+  color: var(--haze);
+}
+.test-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  font-size: 13px;
+  color: var(--haze);
+}
+.input-list dd {
+  color: var(--haze);
+}
+.uncertainty {
+  font-size: 15px;
+  color: var(--text);
+}
+.uncertainty strong {
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--frost);
+}
+.limitations {
+  margin: 16px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--haze);
 }
 .feature-chips {
   list-style: none;
@@ -3097,10 +3187,17 @@ select {
   .verdict,
   .skew-side,
   .evidence-grid,
-  .honesty,
   .estimator-inputs,
   .field-pair {
     grid-template-columns: 1fr;
+  }
+  .ladder-row {
+    grid-template-columns: minmax(0, 1fr) 88px;
+    gap: 10px 16px;
+  }
+  .ladder-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
   .leak-grid {
     grid-template-columns: 1fr 1fr;

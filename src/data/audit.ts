@@ -92,18 +92,21 @@ export const provenanceEvidence: Evidence[] = [
   },
 ];
 
-/** The honesty experiments. Values arrive from the backend report; until then they are pending. */
-export const honestyExperiments = [
-  {
-    id: "leakage",
-    title: "With leaky features",
-    description: "The same XGBoost given severity, emissions, FRP and evacuations. It scores very well, and none of it exists before a fire.",
-    expectation: "Expected R² (log) around 0.97",
-  },
-  {
-    id: "honest",
-    title: "With pre-fire features only",
-    description: "Date, location, continent, climate zone and vegetation. A low score here is the honest ceiling of this data.",
-    expectation: "Expected R² (log) around 0.05–0.15",
-  },
-] as const;
+/**
+ * The honesty experiment, measured by the backend (experiments/run_experiments.py,
+ * run 20261219-190011_experiments, reports/experiments.md). The same XGBoost
+ * pipeline, trained on 2001–2020 and scored on 2021–2022; each step adds
+ * columns that would not exist before a fire starts.
+ */
+export const leakageLadder = {
+  runId: "20261219-190011_experiments",
+  steps: [
+    { label: "Pre-ignition only", detail: "Date, location, continent, climate zone, vegetation: what PYRA uses", inputs: 6, r2Log: -0.009, honest: true },
+    { label: "+ hindsight", detail: "A flag for famous disaster seasons", inputs: 7, r2Log: 0.089, honest: false },
+    { label: "+ during the fire", detail: "Radiative power and duration", inputs: 9, r2Log: 0.479, honest: false },
+    { label: "+ after the fire", detail: "Severity, evacuations, structures", inputs: 14, r2Log: 0.78, honest: false },
+    { label: "+ emissions", detail: "Computed from the burned area itself", inputs: 19, r2Log: 0.99, honest: false },
+  ],
+  /** Same inputs plus region and year: random 5-fold CV inside 2001–2020, then the same model on 2021–2022. */
+  randomSplit: { randomCv: 0.092, laterYears: -0.178 },
+} as const;
