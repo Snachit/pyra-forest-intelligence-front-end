@@ -3,12 +3,14 @@
 /**
  * Model card. Reads GET /model/info when the API is up: the setup, the
  * one-time test result, the validation comparison, the inputs and the
- * uncertainty range. Without the API it shows the setup with every measured
+ * uncertainty range. The size-class matrix comes from the backend's final
+ * evaluation run (copied by `npm run data:backend`), so it shows either way. Without the API it shows the setup with every measured
  * value marked as pending. Nothing here is ever filled with made-up numbers.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Panel, StatusChip } from "@/components/hud/hud";
 import { fetchModelInfo } from "@/lib/api/client";
+import { sizeClasses } from "@/data/audit";
 import type { ModelInfo, ModelScore } from "@/lib/api/contract";
 import { formatHa, formatInt } from "@/lib/format";
 import { stats } from "@/lib/stats";
@@ -22,6 +24,8 @@ const modelName = (id: string) => MODEL_NAMES[id] ?? id;
 
 const PLANNED_ROWS = ["ridge", "random_forest", "xgboost", "Global log-mean", "Per-region log-mean", "Global median"];
 const INPUT_NAMES = ["day_of_year", "latitude", "longitude", "continent", "climate_zone", "vegetation_type"];
+
+const SHORT_CLASS = ["Small", "Medium", "Large", "Very large"];
 
 const pct = (n: number, digits = 1) => `${(n * 100).toFixed(digits)} %`;
 const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(n).toFixed(3)}`;
@@ -140,6 +144,79 @@ export function ModelCard() {
           )}
         </Panel>
       </div>
+
+      <Panel
+        instrument
+        title="Size classes on unseen years"
+        note="Fires grouped with the dataset's own size limits (1,000 / 10,000 / 50,000 ha). Each row is a real size class; the cells show which class the model predicted for those fires."
+        actions={<StatusChip kind="real">From the final evaluation</StatusChip>}
+      >
+        <div className="sizes">
+          <div className="table-wrap">
+            <table className="size-matrix">
+              <thead>
+                <tr>
+                  <th scope="col">Real size ↓ · Predicted →</th>
+                  {SHORT_CLASS.map((c) => (
+                    <th key={c} scope="col">
+                      {c}
+                    </th>
+                  ))}
+                  <th scope="col">Fires</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sizeClasses.matrix.map((row, i) => (
+                  <tr key={sizeClasses.classes[i]}>
+                    <th scope="row">{sizeClasses.classes[i]}</th>
+                    {row.map((count, j) => {
+                      const share = count / sizeClasses.rowTotals[i];
+                      return (
+                        <td key={j} className={i === j ? "is-diagonal" : undefined} style={{ "--share": share } as CSSProperties}>
+                          <b>{formatInt(count)}</b>
+                          <span>{Math.round(share * 100)} %</span>
+                        </td>
+                      );
+                    })}
+                    <td className="size-total">{formatInt(sizeClasses.rowTotals[i])}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <dl className="size-summary">
+            <div>
+              <dt>Right class</dt>
+              <dd>
+                <strong>{pct(sizeClasses.exactRate)}</strong>
+                <span>baseline {pct(sizeClasses.baseline.exactRate)}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Within one class</dt>
+              <dd>
+                <strong>{pct(sizeClasses.withinOneRate)}</strong>
+                <span>baseline {pct(sizeClasses.baseline.withinOneRate)}</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Classes it ever predicts</dt>
+              <dd>
+                <strong>
+                  {sizeClasses.classesEverPredicted} of {sizeClasses.classes.length}
+                </strong>
+                <span>baseline 1</span>
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <p className="panel-foot">
+          <span>
+            Whatever the real size of a fire, the model predicts Medium or Large. It knows the typical size of a place and season; it cannot tell which fire will
+            stay small and which will explode. Test years {sizeClasses.total.toLocaleString("en-GB")} fires.
+          </span>
+        </p>
+      </Panel>
 
       <Panel
         instrument

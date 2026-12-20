@@ -1,0 +1,214 @@
+{
+  "source": {
+    "experimentsRun": "20261219-190011_experiments",
+    "finalEvaluationRun": "20261219-185917_final_evaluation",
+    "dataSha256": "c2daba4a11ef61f6ce0ca8f729624cbf620b316ccfeee32b9dff3c3604b8222c",
+    "validationYears": [
+      2021,
+      2022
+    ]
+  },
+  "leakageLadder": [
+    {
+      "step": "Honest: pre-ignition only (PYRA)",
+      "inputs": 6,
+      "rmseLog": 2.0433,
+      "r2Log": -0.0086
+    },
+    {
+      "step": "+ hindsight: anomaly-season flag",
+      "inputs": 7,
+      "rmseLog": 1.9418,
+      "r2Log": 0.0891
+    },
+    {
+      "step": "+ during the fire: FRP, duration",
+      "inputs": 9,
+      "rmseLog": 1.4692,
+      "r2Log": 0.4786
+    },
+    {
+      "step": "+ after the fire: severity, evacuations, structures",
+      "inputs": 14,
+      "rmseLog": 0.9543,
+      "r2Log": 0.78
+    },
+    {
+      "step": "+ emissions (area × factor)",
+      "inputs": 19,
+      "rmseLog": 0.1985,
+      "r2Log": 0.9905
+    }
+  ],
+  "randomSplit": [
+    {
+      "evaluation": "Random 5-fold CV inside 2001–2020",
+      "tunedWith": "random folds",
+      "rmseLog": 1.9648,
+      "r2Log": 0.0921
+    },
+    {
+      "evaluation": "Same model on the later years 2021–2022",
+      "tunedWith": "random folds",
+      "rmseLog": 2.2085,
+      "r2Log": -0.1782
+    },
+    {
+      "evaluation": "Time-ordered model on 2021–2022",
+      "tunedWith": "time-ordered folds",
+      "rmseLog": 2.1122,
+      "r2Log": -0.0778
+    }
+  ],
+  "addOns": [
+    {
+      "model": "ridge",
+      "inputs": "Core (PYRA v1)",
+      "rmseLog": 2.0381,
+      "r2Log": -0.0035,
+      "diffVsCore": null,
+      "ciLow": null,
+      "ciHigh": null,
+      "significant": false
+    },
+    {
+      "model": "ridge",
+      "inputs": "+ region_id",
+      "rmseLog": 2.0381,
+      "r2Log": -0.0034,
+      "diffVsCore": 0,
+      "ciLow": -0.004,
+      "ciHigh": 0.005,
+      "significant": false
+    },
+    {
+      "model": "ridge",
+      "inputs": "+ drought_index",
+      "rmseLog": 1.9955,
+      "r2Log": 0.0381,
+      "diffVsCore": -0.043,
+      "ciLow": -0.097,
+      "ciHigh": 0.011,
+      "significant": false
+    },
+    {
+      "model": "ridge",
+      "inputs": "+ weather (4 columns)",
+      "rmseLog": 2.0414,
+      "r2Log": -0.0067,
+      "diffVsCore": 0.003,
+      "ciLow": 0,
+      "ciHigh": 0.006,
+      "significant": false
+    },
+    {
+      "model": "ridge",
+      "inputs": "+ all six",
+      "rmseLog": 1.9971,
+      "r2Log": 0.0365,
+      "diffVsCore": -0.041,
+      "ciLow": -0.094,
+      "ciHigh": 0.01,
+      "significant": false
+    },
+    {
+      "model": "xgboost",
+      "inputs": "Core (PYRA v1)",
+      "rmseLog": 2.0433,
+      "r2Log": -0.0086,
+      "diffVsCore": null,
+      "ciLow": null,
+      "ciHigh": null,
+      "significant": false
+    },
+    {
+      "model": "xgboost",
+      "inputs": "+ region_id",
+      "rmseLog": 2.0434,
+      "r2Log": -0.0087,
+      "diffVsCore": 0,
+      "ciLow": -0.004,
+      "ciHigh": 0.005,
+      "significant": false
+    },
+    {
+      "model": "xgboost",
+      "inputs": "+ drought_index",
+      "rmseLog": 1.9819,
+      "r2Log": 0.0511,
+      "diffVsCore": -0.061,
+      "ciLow": -0.138,
+      "ciHigh": 0.003,
+      "significant": false
+    },
+    {
+      "model": "xgboost",
+      "inputs": "+ weather (4 columns)",
+      "rmseLog": 2.0452,
+      "r2Log": -0.0105,
+      "diffVsCore": 0.002,
+      "ciLow": -0.004,
+      "ciHigh": 0.007,
+      "significant": false
+    },
+    {
+      "model": "xgboost",
+      "inputs": "+ all six",
+      "rmseLog": 1.981,
+      "r2Log": 0.052,
+      "diffVsCore": -0.062,
+      "ciLow": -0.137,
+      "ciHigh": 0,
+      "significant": false
+    }
+  ],
+  "sizeClasses": {
+    "classes": [
+      "Small (< 1,000 ha)",
+      "Medium (1,000–10,000 ha)",
+      "Large (10,000–50,000 ha)",
+      "Very large (> 50,000 ha)"
+    ],
+    "matrix": [
+      [
+        0,
+        217,
+        34,
+        0
+      ],
+      [
+        0,
+        564,
+        123,
+        0
+      ],
+      [
+        0,
+        360,
+        124,
+        0
+      ],
+      [
+        0,
+        272,
+        146,
+        0
+      ]
+    ],
+    "rowTotals": [
+      251,
+      687,
+      484,
+      418
+    ],
+    "total": 1840,
+    "exactRate": 0.3739,
+    "withinOneRate": 0.8337,
+    "classesEverPredicted": 2,
+    "baseline": {
+      "predictedClass": 1,
+      "exactRate": 0.3734,
+      "withinOneRate": 0.7728
+    }
+  }
+}

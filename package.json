@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "data:stats": "node scripts/build-dataset-stats.mjs",
-    "data:globe": "node scripts/build-globe-points.mjs"
+    "data:globe": "node scripts/build-globe-points.mjs",
+    "data:backend": "node scripts/build-backend-results.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

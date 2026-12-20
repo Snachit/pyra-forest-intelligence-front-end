@@ -1,18 +1,60 @@
-# One-command run:  docker compose up --build   → http://localhost:3000
+# PYRA — the whole system with one command:
 #
-# The dashboard talks to the PYRA FastAPI backend (separate repository, its own
-# compose file: `docker compose up -d` there serves http://localhost:8000).
-# PYRA_API_URL is the address the *browser* uses to reach it, baked in at build
-# time. Without a running backend the estimator falls back to the regional
-# baseline and says so. Build with PYRA_API_URL= (empty) to disable the API.
+#   docker compose up --build -d     dashboard → http://localhost:3000
+#                                    API       → http://localhost:8000  (docs: /docs)
+#   docker compose down              stop both
+#   docker compose logs -f api       follow the API's log
+#
+# Two services, from two folders (two git repositories):
+#   api        the FastAPI backend, built from its own Dockerfile
+#   dashboard  this Next.js app
+#
+# The backend folder is expected next to this one. If it lives elsewhere, set
+# PYRA_BACKEND_DIR (for example in a .env file next to this compose file).
+# See docs/integration.md for how the two talk to each other.
+
+name: pyra
+
 services:
+  api:
+    build:
+      context: ${PYRA_BACKEND_DIR:-../PYRA — Forest Intelligence Backend}
+      dockerfile: Dockerfile
+    image: pyra-backend:latest
+    container_name: pyra-api
+    ports:
+      - "8000:8000"
+    environment:
+      PYRA_DATA_PATH: /app/Data/wildfire_events.csv
+      # The browser loads the dashboard from :3000 and calls the API from there.
+      PYRA_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      # The dataset and the trained model are mounted, not copied into the image,
+      # and read-only: serving never changes them.
+      - type: bind
+        source: ${PYRA_BACKEND_DIR:-../PYRA — Forest Intelligence Backend}/Data
+        target: /app/Data
+        read_only: true
+      - type: bind
+        source: ${PYRA_BACKEND_DIR:-../PYRA — Forest Intelligence Backend}/models
+        target: /app/models
+        read_only: true
+    restart: unless-stopped
+    # The image's HEALTHCHECK calls GET /health; the dashboard waits for it.
+
   dashboard:
     build:
       context: .
       args:
+        # The address the *browser* uses to reach the API, baked into the page
+        # at build time. Build with PYRA_API_URL= (empty) to run without an API:
+        # the estimator then uses the regional baseline and says so.
         NEXT_PUBLIC_PYRA_API_URL: ${PYRA_API_URL-http://localhost:8000}
     image: pyra-dashboard
     container_name: pyra-dashboard
     ports:
       - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
     restart: unless-stopped

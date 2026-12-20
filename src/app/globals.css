@@ -2693,6 +2693,88 @@ select {
 .ladder-row.is-honest .ladder-value b {
   color: var(--canopy);
 }
+/* Add-on experiment: one interval per row around a zero line (a forest plot). */
+.forest {
+  display: grid;
+}
+.forest-axis,
+.forest-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) 168px;
+  align-items: center;
+  gap: 20px;
+}
+.forest-axis {
+  padding-bottom: 6px;
+}
+.forest-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--dim);
+}
+.forest-row {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.forest-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.forest-label strong {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--frost);
+}
+.forest-label span {
+  font-size: 12px;
+  color: var(--haze);
+}
+.forest-track {
+  position: relative;
+  height: 18px;
+}
+.forest-zero {
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  width: 1px;
+  background: var(--line-strong);
+}
+.forest-ci {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: rgba(232, 240, 234, 0.35);
+}
+.forest-dot {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--frost);
+}
+.forest-row.is-significant .forest-ci,
+.forest-row.is-significant .forest-dot {
+  background: var(--canopy);
+}
+.forest-value {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--haze);
+  white-space: nowrap;
+}
+.forest-value b {
+  font-weight: 500;
+  color: var(--frost);
+}
 /* A negative R² has no bar: a short green mark at zero says "this is the floor". */
 .ladder-row.is-honest .ladder-bar i {
   width: 4px;
@@ -2979,6 +3061,90 @@ select {
   font-size: 13px;
   color: var(--haze);
 }
+.sizes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 28px;
+  align-items: start;
+}
+.size-matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  font-size: 13px;
+}
+.size-matrix thead th {
+  padding: 0 6px 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--haze);
+  text-align: center;
+  white-space: nowrap;
+}
+.size-matrix thead th:first-child,
+.size-matrix tbody th {
+  text-align: left;
+  padding-left: 0;
+}
+.size-matrix tbody th {
+  font-weight: 400;
+  color: var(--frost);
+  white-space: nowrap;
+  padding-right: 10px;
+}
+.size-matrix td {
+  min-width: 72px;
+  padding: 10px 8px;
+  border-radius: 6px;
+  text-align: center;
+  background: rgba(255, 74, 43, calc(0.04 + var(--share) * 0.62));
+  border: 1px solid transparent;
+}
+.size-matrix td.is-diagonal {
+  border-color: rgba(47, 191, 113, 0.55);
+}
+.size-matrix td b {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 500;
+  color: var(--frost);
+}
+.size-matrix td span {
+  font-size: 11px;
+  color: rgba(232, 240, 234, 0.7);
+}
+.size-matrix td.size-total {
+  background: none;
+  font-family: var(--mono);
+  color: var(--haze);
+}
+.size-summary {
+  margin: 0;
+  display: grid;
+  gap: 18px;
+}
+.size-summary dt {
+  font-size: 12px;
+  color: var(--haze);
+}
+.size-summary dd {
+  margin: 2px 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.size-summary strong {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  color: var(--frost);
+}
+.size-summary span {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+}
 .input-list dd {
   color: var(--haze);
 }
@@ -3198,6 +3364,22 @@ select {
   .ladder-bar {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+  .forest-axis,
+  .forest-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+  .forest-track,
+  .forest-scale {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .forest-axis > span:not(.forest-scale) {
+    display: none;
+  }
+  .sizes {
+    grid-template-columns: 1fr;
   }
   .leak-grid {
     grid-template-columns: 1fr 1fr;

@@ -7,6 +7,8 @@
  *   - docs/workmap.md                (decisions D1–D10)
  * If a report changes, update this file with it.
  */
+// Measured results, copied from the backend's run files by `npm run data:backend`.
+import results from "./backend-results.json";
 
 export type FeatureStatus = "allowed" | "excluded" | "pending";
 
@@ -92,21 +94,37 @@ export const provenanceEvidence: Evidence[] = [
   },
 ];
 
+/** Plain-language text for the five ladder steps, in the backend's order. */
+const LADDER_TEXT = [
+  { label: "Pre-ignition only", detail: "Date, location, continent, climate zone, vegetation: what PYRA uses", honest: true },
+  { label: "+ hindsight", detail: "A flag for famous disaster seasons", honest: false },
+  { label: "+ during the fire", detail: "Radiative power and duration", honest: false },
+  { label: "+ after the fire", detail: "Severity, evacuations, structures", honest: false },
+  { label: "+ emissions", detail: "Computed from the burned area itself", honest: false },
+];
+
 /**
- * The honesty experiment, measured by the backend (experiments/run_experiments.py,
- * run 20261219-190011_experiments, reports/experiments.md). The same XGBoost
- * pipeline, trained on 2001–2020 and scored on 2021–2022; each step adds
- * columns that would not exist before a fire starts.
+ * The honesty experiment: the same XGBoost pipeline, trained on 2001–2020 and
+ * scored on 2021–2022; each step adds columns that would not exist before a fire.
  */
 export const leakageLadder = {
-  runId: "20261219-190011_experiments",
-  steps: [
-    { label: "Pre-ignition only", detail: "Date, location, continent, climate zone, vegetation: what PYRA uses", inputs: 6, r2Log: -0.009, honest: true },
-    { label: "+ hindsight", detail: "A flag for famous disaster seasons", inputs: 7, r2Log: 0.089, honest: false },
-    { label: "+ during the fire", detail: "Radiative power and duration", inputs: 9, r2Log: 0.479, honest: false },
-    { label: "+ after the fire", detail: "Severity, evacuations, structures", inputs: 14, r2Log: 0.78, honest: false },
-    { label: "+ emissions", detail: "Computed from the burned area itself", inputs: 19, r2Log: 0.99, honest: false },
-  ],
-  /** Same inputs plus region and year: random 5-fold CV inside 2001–2020, then the same model on 2021–2022. */
-  randomSplit: { randomCv: 0.092, laterYears: -0.178 },
-} as const;
+  runId: results.source.experimentsRun,
+  steps: results.leakageLadder.map((s, i) => ({ ...LADDER_TEXT[i], inputs: s.inputs, r2Log: s.r2Log })),
+  /** Random 5-fold CV inside 2001–2020, then the same model on 2021–2022. */
+  randomSplit: { randomCv: results.randomSplit[0].r2Log, laterYears: results.randomSplit[1].r2Log },
+};
+
+/**
+ * The add-on experiment: columns whose timing could not be verified, added to
+ * the core inputs one group at a time. Change in RMSE (log) against the core
+ * model of the same family; negative is better, and a gain counts only when the
+ * whole 95 % interval is below zero.
+ */
+export const addOnExperiment = {
+  runId: results.source.experimentsRun,
+  rows: results.addOns.filter((r) => r.diffVsCore !== null),
+  core: results.addOns.filter((r) => r.diffVsCore === null),
+};
+
+/** Size classes on the test years: real class (rows) against predicted class (columns). */
+export const sizeClasses = { runId: results.source.finalEvaluationRun, ...results.sizeClasses };
