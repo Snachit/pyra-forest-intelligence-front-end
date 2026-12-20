@@ -5,6 +5,7 @@ import { StatusChip, Wordmark } from "@/components/hud/hud";
 import { HeroSeason } from "@/components/landing/hero-season";
 import { CanopyFooter } from "@/components/landing/canopy-footer";
 import { ModelStatus } from "@/components/landing/model-status";
+import { SiteNav } from "@/components/landing/site-nav";
 import { LeakScanner } from "@/components/landing/leak-scanner";
 import { Reveal } from "@/components/landing/reveal";
 import { SkewPanel } from "@/components/landing/skew-panel";
@@ -30,9 +31,10 @@ const stateText = { done: "Done", current: "In progress" } as const;
 export default function Home() {
   return (
     <>
+      <SiteNav />
       <main className="landing" id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <header className="site-header">
+          <header className="site-header" id="site-header">
             <Link href="/" className="wordmark-link" aria-label="PYRA home">
               <Wordmark withTagline />
             </Link>
@@ -59,7 +61,7 @@ export default function Home() {
           </p>
         </section>
 
-        <Reveal className="leak-section" aria-labelledby="leak-title">
+        <Reveal className="leak-section" id="leakage" aria-labelledby="leak-title">
           <div className="section-intro">
             <h2 id="leak-title">A high score was easy. It would have been fake.</h2>
             <p>
@@ -71,7 +73,7 @@ export default function Home() {
           <SkewPanel />
         </Reveal>
 
-        <Reveal className="track-section" aria-labelledby="track-title">
+        <Reveal className="track-section" id="pipeline" aria-labelledby="track-title">
           <div className="section-intro">
             <h2 id="track-title">From raw file to an estimate</h2>
             <p>Each stage is built and checked before the next one starts. This is where the project stands today.</p>
@@ -91,7 +93,7 @@ export default function Home() {
           </ol>
         </Reveal>
 
-        <Reveal className="verdict-section" aria-labelledby="verdict-title">
+        <Reveal className="verdict-section" id="scope" aria-labelledby="verdict-title">
           <div className="section-intro">
             <h2 id="verdict-title">An estimate, not a forecast.</h2>
           </div>

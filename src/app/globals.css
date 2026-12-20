@@ -59,6 +59,7 @@
 /* ---------- base ---------- */
 
 html {
+  scroll-behavior: smooth;
   background: var(--void);
   color: var(--text);
   font-family: var(--sans);
@@ -594,6 +595,139 @@ select {
   color: var(--frost);
   border-color: var(--ember);
 }
+/* ---------- floating navigation (src/components/landing/site-nav.tsx) ---------- */
+
+.site-nav {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 60;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.32s ease-out,
+    transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0s;
+}
+/* While the hero's own header is on screen the pill waits above the window. */
+.site-nav[data-state="top"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -130%) scale(0.96);
+  transition:
+    opacity 0.2s ease-in,
+    transform 0.2s ease-in,
+    visibility 0s 0.2s;
+}
+.nav-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(5, 9, 7, 0.62);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 14px 40px -14px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.nav-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  --mark-cut: rgba(5, 9, 7, 0.9);
+}
+.nav-links {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  padding: 0 8px;
+  border-inline: 1px solid var(--line);
+}
+.nav-links a {
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--haze);
+  transition: color 0.15s ease;
+}
+.nav-links a:hover,
+.nav-links a[aria-current] {
+  color: var(--frost);
+}
+/* One fire dot that slides under the section being read. */
+.nav-dot {
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fire);
+  box-shadow:
+    0 0 10px var(--fire),
+    0 0 3px var(--fire);
+  opacity: 0;
+  transform: translateX(calc(var(--dot-x, 0px) - 2.5px));
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s ease;
+}
+.nav-dot[data-on] {
+  opacity: 1;
+}
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px 8px 16px;
+  border: 1px solid rgba(255, 74, 43, 0.6);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--frost);
+  background: linear-gradient(var(--fire), var(--fire)) no-repeat left / 0% 100%;
+  transition:
+    background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s ease;
+}
+.nav-cta svg {
+  transition: transform 0.25s ease;
+}
+.nav-cta:hover,
+.nav-cta:focus-visible {
+  border-color: var(--fire);
+  background-size: 100% 100%;
+}
+.nav-cta:hover svg,
+.nav-cta:focus-visible svg {
+  transform: translateX(3px);
+}
+.nav-menu-button {
+  display: none;
+}
+/* Reading progress along the pill's lower edge. */
+.nav-progress {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--canopy), var(--blaze) 60%, var(--fire));
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left center;
+}
+.nav-menu {
+  display: none;
+}
+
 .hero-copy {
   position: relative;
   z-index: 2;
@@ -791,6 +925,8 @@ select {
 .track-section,
 .verdict-section {
   position: relative;
+  /* Anchor jumps land below the floating navigation. */
+  scroll-margin-top: 72px;
   padding: clamp(96px, 13vw, 168px) var(--pad);
   border-top: 1px solid var(--line);
 }
@@ -3349,6 +3485,64 @@ select {
   }
   .site-header nav {
     display: none;
+  }
+  /* Phones: the pill is the only header, always shown, with a menu. */
+  .site-header {
+    display: none;
+  }
+  .site-nav,
+  .site-nav[data-state="top"] {
+    top: 10px;
+    left: 12px;
+    right: 12px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+  .nav-pill {
+    justify-content: space-between;
+  }
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+  .nav-menu-button {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--frost);
+    cursor: pointer;
+  }
+  .nav-menu:not([hidden]) {
+    display: grid;
+    margin-top: 8px;
+    padding: 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    background: rgba(5, 9, 7, 0.86);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 18px 48px -16px rgba(0, 0, 0, 0.85);
+  }
+  .nav-menu a {
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 16px;
+    color: var(--text);
+  }
+  .nav-menu a[aria-current] {
+    color: var(--frost);
+    background: rgba(255, 74, 43, 0.1);
+  }
+  .nav-menu hr {
+    margin: 6px 10px;
+    border: 0;
+    border-top: 1px solid var(--line);
   }
   .verdict,
   .skew-side,
