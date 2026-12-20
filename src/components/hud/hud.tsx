@@ -8,7 +8,7 @@
  */
 import type { ReactNode } from "react";
 
-export type StatusKind = "real" | "baseline" | "pending" | "live" | "offline";
+export type StatusKind = "real" | "baseline" | "pending" | "live" | "offline" | "extrapolation";
 
 const STATUS_TEXT: Record<StatusKind, string> = {
   real: "Real data",
@@ -16,6 +16,7 @@ const STATUS_TEXT: Record<StatusKind, string> = {
   pending: "Not connected",
   live: "Live model",
   offline: "API offline",
+  extrapolation: "Extrapolation",
 };
 
 export function StatusChip({ kind, children }: { kind: StatusKind; children?: ReactNode }) {

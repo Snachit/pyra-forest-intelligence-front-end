@@ -12,7 +12,7 @@ import type { Estimate } from "./contract";
 import type { Region } from "../stats";
 
 export const BASELINE_DISCLAIMER =
-  "Historical median for this region, not a model prediction. Conditional on a fire occurring. Synthetic dataset. Not a forecast.";
+  "Historical median of a known region, not a model prediction. Conditional on a fire occurring. Synthetic dataset. Not a forecast.";
 
 export function baselineEstimate(region: Region, fallbackReason: Estimate["fallbackReason"]): Estimate {
   return {

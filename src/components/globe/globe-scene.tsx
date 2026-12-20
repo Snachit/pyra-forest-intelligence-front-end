@@ -9,6 +9,8 @@
  * - Optional `intensity` (0–1 per region): markers rest as small forest-green dots
  *   and heat up to fire as it rises, easing so a change rolls across the globe.
  * - Interaction: drag to rotate, hover for a label, click to select. Selecting turns the globe to the region.
+ * - Optional `onPick`: clicking anywhere on the planet reports that point's latitude and longitude,
+ *   and `pin` marks a point that is not one of the regions.
  */
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
@@ -29,6 +31,16 @@ export function latLonToVector(lat: number, lon: number, radius = RADIUS): THREE
   return new THREE.Vector3(-radius * Math.sin(phi) * Math.cos(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.sin(theta));
 }
 
+/** The inverse of latLonToVector: a point on (or off) the sphere → latitude and longitude in degrees. */
+export function vectorToLatLon(v: THREE.Vector3): { lat: number; lon: number } {
+  const r = v.length() || 1;
+  const lat = 90 - (Math.acos(THREE.MathUtils.clamp(v.y / r, -1, 1)) * 180) / Math.PI;
+  let lon = (Math.atan2(v.z, -v.x) * 180) / Math.PI - 180;
+  if (lon < -180) lon += 360;
+  if (lon >= 180) lon -= 360;
+  return { lat, lon };
+}
+
 export type GlobeProps = {
   regions: Region[];
   selectedId?: string | null;
@@ -42,6 +54,10 @@ export type GlobeProps = {
   intensity?: Record<string, number>;
   /** Second line of the hover label; defaults to the country and median burned area. */
   labelDetail?: (region: Region) => string;
+  /** Click anywhere on the planet (not a marker) to report that point. Drags are ignored. */
+  onPick?: (lat: number, lon: number) => void;
+  /** A picked point that is not a region, as [lat, lon]; drawn as a fire pin and turned to. */
+  pin?: [number, number] | null;
   className?: string;
 };
 
@@ -89,7 +105,7 @@ function Graticule() {
 }
 
 /** Dark body that hides the far side, plus a thin forest-green atmospheric rim. */
-function Body({ onBlock }: { onBlock: (e: ThreeEvent<PointerEvent>) => void }) {
+function Body({ onBlock, onPick }: { onBlock: (e: ThreeEvent<PointerEvent>) => void; onPick?: (lat: number, lon: number) => void }) {
   const rim = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -105,7 +121,23 @@ function Body({ onBlock }: { onBlock: (e: ThreeEvent<PointerEvent>) => void }) {
   );
   return (
     <>
-      <mesh onPointerOver={onBlock} onPointerMove={onBlock}>
+      <mesh
+        onPointerOver={(e) => {
+          onBlock(e);
+          if (onPick) document.body.style.cursor = "crosshair";
+        }}
+        onPointerMove={onBlock}
+        onPointerOut={() => {
+          if (onPick) document.body.style.cursor = "default";
+        }}
+        onClick={(e) => {
+          // A drag to turn the globe also ends in a click; only a still click picks a point.
+          if (!onPick || e.delta > 4) return;
+          e.stopPropagation();
+          const { lat, lon } = vectorToLatLon(e.point);
+          onPick(lat, lon);
+        }}
+      >
         <sphereGeometry args={[RADIUS * 0.995, 64, 64]} />
         <meshBasicMaterial color="#040a06" />
       </mesh>
@@ -113,6 +145,23 @@ function Body({ onBlock }: { onBlock: (e: ThreeEvent<PointerEvent>) => void }) {
         <sphereGeometry args={[RADIUS, 64, 64]} />
       </mesh>
     </>
+  );
+}
+
+/** A picked point that is not one of the regions: a fire dot with a soft halo. */
+function Pin({ lat, lon }: { lat: number; lon: number }) {
+  const position = useMemo(() => latLonToVector(lat, lon, RADIUS * 1.006), [lat, lon]);
+  return (
+    <group position={position}>
+      <mesh>
+        <sphereGeometry args={[0.016, 16, 16]} />
+        <meshBasicMaterial color="#ff4a2b" />
+      </mesh>
+      <mesh>
+        <sphereGeometry args={[0.045, 24, 24]} />
+        <meshBasicMaterial color="#ff4a2b" transparent opacity={0.22} depthWrite={false} />
+      </mesh>
+    </group>
   );
 }
 
@@ -268,6 +317,8 @@ export default function GlobeScene({
   initialView = [20, 10],
   intensity,
   labelDetail,
+  onPick,
+  pin = null,
   className,
 }: GlobeProps) {
   const reducedMotion = usePrefersReducedMotion();
@@ -289,7 +340,13 @@ export default function GlobeScene({
   }, [regions]);
 
   const selected = regions.find((r) => r.id === selectedId) ?? null;
-  const focus = useMemo(() => (selected ? latLonToVector(selected.latitude, selected.longitude) : null), [selected]);
+  const pinLat = pin?.[0];
+  const pinLon = pin?.[1];
+  // The camera turns to a picked point first, otherwise to the selected region.
+  const focus = useMemo(() => {
+    if (pinLat !== undefined && pinLon !== undefined) return latLonToVector(pinLat, pinLon);
+    return selected ? latLonToVector(selected.latitude, selected.longitude) : null;
+  }, [pinLat, pinLon, selected]);
   const labelled = regions.find((r) => r.id === hoveredId) ?? selected;
   const start = useMemo(() => latLonToVector(initialView[0], initialView[1]).multiplyScalar(distance), [initialView, distance]);
 
@@ -304,7 +361,7 @@ export default function GlobeScene({
           onPointerMissed={() => setHoveredId(null)}
           aria-label="Globe of the 42 regions in the dataset"
         >
-          <Body onBlock={(e) => e.stopPropagation()} />
+          <Body onBlock={(e) => e.stopPropagation()} onPick={onPick} />
           <Graticule />
           <Land />
           {regions.map((region) => (
@@ -320,6 +377,7 @@ export default function GlobeScene({
               onSelect={onSelect}
             />
           ))}
+          {pinLat !== undefined && pinLon !== undefined && <Pin lat={pinLat} lon={pinLon} />}
           <LabelTracker region={labelled} onProject={placeLabel} />
           <CameraRig focus={focus} distance={distance} controls={controls} />
           <OrbitControls
@@ -327,7 +385,7 @@ export default function GlobeScene({
             enablePan={false}
             enableZoom={false}
             rotateSpeed={0.5}
-            autoRotate={autoRotate && !reducedMotion && !interacting && !selectedId && !hoveredId}
+            autoRotate={autoRotate && !reducedMotion && !interacting && !selectedId && !hoveredId && !pin}
             autoRotateSpeed={0.35}
             onStart={() => setInteracting(true)}
             onEnd={() => setInteracting(false)}

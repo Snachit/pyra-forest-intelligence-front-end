@@ -101,6 +101,8 @@ export type ModelInfo = {
   environment: Record<string, string>;
   model_quality: string;
   uncertainty_interval: { coverage: number; factor_low: number; factor_high: number; measured_on: string };
+  /** What each input accepts: numbers with the range seen in training, categories with their allowed values. */
+  input_schema?: Record<string, { type: "number"; seen_min: number; seen_max: number } | { type: "category"; allowed: string[] }>;
 };
 
 /** What the estimator shows, whichever source answered. */

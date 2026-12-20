@@ -80,7 +80,7 @@ calls `GET /health` every 30 seconds. `docker compose ps` shows `(healthy)` when
 | Endpoint | Used by the dashboard? | Where | What it returns |
 |---|---|---|---|
 | `GET /health` | Yes | Sidebar status card, landing footer | `{"status": "ok", "model_loaded": true}` |
-| `GET /model/info` | Yes | Model page | The model card: model, inputs, exclusions, training data, selection, validation comparison, test result, uncertainty range, limitations |
+| `GET /model/info` | Yes | Model page, estimator (allowed values) | The model card: model, inputs, exclusions, training data, selection, validation comparison, test result, uncertainty range, limitations |
 | `POST /predict` | Yes | Estimator | An estimate in hectares, an 80 % range, warnings, model quality, limitations |
 | `GET /` | No | n/a | API name and version |
 | `GET /regions` | No | n/a | The 42 regions. The dashboard already has them from its own dataset statistics. |
@@ -92,8 +92,19 @@ Try any endpoint by hand at <http://localhost:8000/docs>.
 
 ## 4. Following one estimate from click to screen
 
-1. **You choose** a region and a date in the estimator. The region fills in the continent, climate zone,
-   vegetation, latitude and longitude (`src/components/dashboard/estimator.tsx`).
+1. **You choose a place and a date** in the estimator (`src/components/dashboard/estimator.tsx`). The place
+   can be anywhere, not only one of the 42 regions:
+   - **a known region** from the list or a marker on the globe fills in everything: latitude, longitude,
+     continent, climate zone and vegetation;
+   - **any other point**, clicked on the globe or typed as latitude and longitude, becomes a "Custom location".
+     The continent, climate zone and vegetation are prefilled from the **nearest known region** (great-circle
+     distance, `src/lib/geo.ts`) and can be changed to any value the model accepts. Those lists come from
+     `GET /model/info` → `input_schema`; without the API, from the values in the 42 regions.
+
+   The result says how far the point is from the nearest known region. It gets an **Extrapolation** chip when
+   the point is more than 500 km from every region, or when the backend returns a warning (a number outside the
+   training range, or a continent / climate / vegetation combination that never occurs in the data). The
+   comparison scale and the offline fallback then use the nearest known region, and say so.
 2. **The dashboard builds the request** with only the six inputs known before a fire starts:
 
    ```json
